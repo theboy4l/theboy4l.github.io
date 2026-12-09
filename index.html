@@ -2,337 +2,1625 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff">
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
+
 <title>Munyaradzi Mereki | HIT Computer Science &amp; Python</title>
 <meta name="description" content="Munyaradzi Mereki is a first-year Computer Science student at Harare Institute of Technology (HIT) and a Python developer. See his projects and CS50 coursework.">
-<meta name="author" content="Munyaradzi Mereki"><meta name="robots" content="index, follow"><meta name="google-site-verification" content="JPL418eJ8g0BPI_V09Ilth5LzDoifdlogWLV9IkgYe0"><link rel="canonical" href="https://theboy4l.github.io/"><meta property="og:type" content="website"><meta property="og:title" content="Munyaradzi Mereki — HIT Computer Science &amp; Python"><meta property="og:description" content="A first-year Computer Science student at Harare Institute of Technology, learning through Python and web projects."><meta property="og:url" content="https://theboy4l.github.io/"><meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Munyaradzi Mereki","url":"https://theboy4l.github.io/","sameAs":["https://github.com/theboy4l","https://www.linkedin.com/in/munyaradzi-mereki-490129342/"],"email":"h264580a@hit.ac.zw","jobTitle":"First-year Computer Science Student and Python Developer","affiliation":{"@type":"CollegeOrUniversity","name":"Harare Institute of Technology"},"knowsAbout":["Python","Computer Science","Software Engineering"]}</script>
+<meta name="author" content="Munyaradzi Mereki">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="JPL418eJ8g0BPI_V09Ilth5LzDoifdlogWLV9IkgYe0">
+<link rel="canonical" href="https://theboy4l.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Munyaradzi Mereki — HIT Computer Science &amp; Python">
+<meta property="og:description" content="A first-year Computer Science student at Harare Institute of Technology, learning through Python and web projects.">
+<meta property="og:url" content="https://theboy4l.github.io/">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Munyaradzi Mereki",
+  "url":"https://theboy4l.github.io/",
+  "sameAs":[
+    "https://github.com/theboy4l",
+    "https://www.linkedin.com/in/munyaradzi-mereki-490129342/"
+  ],
+  "email":"h264580a@hit.ac.zw",
+  "jobTitle":"First-year Computer Science Student and Python Developer",
+  "affiliation":{
+    "@type":"CollegeOrUniversity",
+    "name":"Harare Institute of Technology"
+  },
+  "knowsAbout":["Python","Computer Science","Software Engineering"]
+}
+</script>
+
 <script>document.documentElement.classList.add("js")</script>
+
 <style>
-:root{color-scheme:light;--muted:#6d6d70;--pad:clamp(1rem,1.3vw,1.6rem)}
+:root{
+  color-scheme:light;
+  --muted:#6d6d70;
+  --pad:clamp(1rem,1.3vw,1.6rem);
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:#fff;scrollbar-gutter:stable}
+
+html{
+  scroll-behavior:smooth;
+  background:#fff;
+  scrollbar-gutter:stable;
+}
+
 html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:#fff;color:#000;font:400 1rem/1.5 "Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+
+body{
+  margin:0;
+  background:#fff;
+  color:#000;
+  font:400 1rem/1.5 "Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:-.02em;
+  -webkit-font-smoothing:antialiased;
+}
+
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid #0667c9;outline-offset:4px}
+
+a:focus-visible{
+  outline:2px solid #0667c9;
+  outline-offset:4px;
+}
+
 ::selection{background:#000;color:#fff}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.page{position:relative;isolation:isolate;background:#fff;overflow-x:clip}
 
-/* header: white + difference blend = black on white, white on black */
-.site-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:flex-start;padding:var(--pad);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.sr{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+}
+
+.page{
+  position:relative;
+  isolation:isolate;
+  background:#fff;
+  overflow-x:clip;
+}
+
+/* HEADER */
+
+.site-header{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:20;
+  display:flex;
+  align-items:flex-start;
+  padding:var(--pad);
+  color:#fff;
+  mix-blend-mode:difference;
+  pointer-events:none;
+}
+
 .site-header a{pointer-events:auto}
-.brand{font-size:clamp(1.05rem,1.25vw,1.5rem);line-height:.95;font-weight:500;letter-spacing:-.045em}
-.nav{display:flex;gap:clamp(.7rem,.9vw,1.1rem);margin:.2em 8vw 0 auto;font-size:clamp(.9rem,1.05vw,1.25rem);font-weight:500;letter-spacing:-.035em}
-.nav a,.talk{padding-bottom:2px;border-bottom:2px solid transparent}
-.nav a:hover,.nav a[aria-current]{border-color:#fff}
-.talk{margin-top:.2em;font-size:clamp(.9rem,1.05vw,1.25rem);font-weight:500;border-color:#fff}
 
-/* hero */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,44rem);background:#fff}
-.art{position:absolute;z-index:1;top:7.3rem;left:33.7vw;width:24vw;aspect-ratio:1;border-radius:6px;overflow:hidden;will-change:transform;clip-path:inset(100% 0 0 0);animation:unveil 1.1s cubic-bezier(.7,0,.2,1) .05s forwards;transition:translate .6s cubic-bezier(.2,.8,.2,1)}
-.art img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);animation:settle 1.8s cubic-bezier(.2,.8,.2,1) both,breathe 16s ease-in-out 1.8s infinite alternate}
-.hero h1{position:absolute;z-index:2;top:8.2rem;left:0;right:0;margin:0;color:#fff;mix-blend-mode:difference;font-size:6.5vw;line-height:1.08;font-weight:500;letter-spacing:-.05em;text-transform:uppercase;pointer-events:none}
-.line{display:block;overflow:hidden;padding-left:var(--x);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
-.line>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
-.l1{--x:41vw;--d:.1s}.l2{--x:9.5vw;--d:.22s}.l3{--x:25.8vw;--d:.34s}
-@keyframes rise{to{transform:none}}
-.intro{position:absolute;z-index:3;left:var(--pad);bottom:var(--pad);max-width:29vw}
-.role{margin:0 0 .8rem;color:var(--muted);font-size:clamp(.95rem,1.1vw,1.2rem)}
-.lede{margin:0;font-size:clamp(1.2rem,1.8vw,2.2rem);line-height:1.12;letter-spacing:-.045em}
-.sub{max-width:34ch;margin:1rem 0 0;color:#444;font-size:clamp(.95rem,1.1vw,1.15rem);line-height:1.4;letter-spacing:-.02em}
-.scroll{position:absolute;z-index:3;left:58.4vw;bottom:2.2rem;color:#8b8b8f;font-size:.95rem;letter-spacing:-.01em;text-transform:uppercase}
-.touch{position:absolute;z-index:3;right:var(--pad);bottom:var(--pad);display:inline-flex;align-items:center;gap:.7em;padding-bottom:.08em;border-bottom:3px solid #000;font-size:clamp(1.3rem,2.1vw,2.4rem);line-height:1.1;letter-spacing:-.045em}
+.brand{
+  font-size:clamp(1.05rem,1.25vw,1.5rem);
+  line-height:.95;
+  font-weight:500;
+  letter-spacing:-.045em;
+}
+
+.nav{
+  display:flex;
+  gap:clamp(.7rem,.9vw,1.1rem);
+  margin:.2em 8vw 0 auto;
+  font-size:clamp(.9rem,1.05vw,1.25rem);
+  font-weight:500;
+  letter-spacing:-.035em;
+}
+
+.nav a,.talk{
+  padding-bottom:2px;
+  border-bottom:2px solid transparent;
+}
+
+.nav a:hover,.nav a[aria-current]{
+  border-color:#fff;
+}
+
+.talk{
+  margin-top:.2em;
+  font-size:clamp(.9rem,1.05vw,1.25rem);
+  font-weight:500;
+  border-color:#fff;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:max(100svh,44rem);
+  background:#fff;
+}
+
+.art{
+  position:absolute;
+  z-index:1;
+  top:7.3rem;
+  left:33.7vw;
+  width:24vw;
+  aspect-ratio:1;
+  border-radius:6px;
+  overflow:hidden;
+  will-change:left,translate;
+  clip-path:inset(100% 0 0 0);
+  animation:
+    unveil 1.1s cubic-bezier(.7,0,.2,1) .05s forwards,
+    drift-left 1.3s cubic-bezier(.2,.8,.2,1) 2.8s forwards;
+  transition:translate .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.art img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(1);
+  animation:
+    settle 1.8s cubic-bezier(.2,.8,.2,1) both,
+    breathe 16s ease-in-out 1.8s infinite alternate;
+}
+
+.hero h1{
+  position:absolute;
+  z-index:2;
+  top:8.2rem;
+  left:0;
+  right:0;
+  margin:0;
+  color:#fff;
+  mix-blend-mode:difference;
+  font-size:6.5vw;
+  line-height:1.08;
+  font-weight:500;
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+
+.line{
+  display:block;
+  overflow:hidden;
+  padding-left:var(--x);
+  transition:translate .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.line>span{
+  display:inline-block;
+  transform:translateY(105%);
+  animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:var(--d);
+}
+
+.l1{--x:41vw;--d:.1s}
+.l2{--x:9.5vw;--d:.22s}
+.l3{--x:25.8vw;--d:.34s}
+
+@keyframes rise{
+  to{transform:none}
+}
+
+.intro{
+  position:absolute;
+  z-index:3;
+  left:var(--pad);
+  bottom:var(--pad);
+  max-width:29vw;
+}
+
+.role{
+  margin:0 0 .8rem;
+  color:var(--muted);
+  font-size:clamp(.95rem,1.1vw,1.2rem);
+}
+
+.lede{
+  margin:0;
+  font-size:clamp(1.2rem,1.8vw,2.2rem);
+  line-height:1.12;
+  letter-spacing:-.045em;
+}
+
+.sub{
+  max-width:34ch;
+  margin:1rem 0 0;
+  color:#444;
+  font-size:clamp(.95rem,1.1vw,1.15rem);
+  line-height:1.4;
+  letter-spacing:-.02em;
+}
+
+.scroll{
+  position:absolute;
+  z-index:3;
+  left:58.4vw;
+  bottom:2.2rem;
+  color:#8b8b8f;
+  font-size:.95rem;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+
+.touch{
+  position:absolute;
+  z-index:3;
+  right:var(--pad);
+  bottom:var(--pad);
+  display:inline-flex;
+  align-items:center;
+  gap:.7em;
+  padding-bottom:.08em;
+  border-bottom:3px solid #000;
+  font-size:clamp(1.3rem,2.1vw,2.4rem);
+  line-height:1.1;
+  letter-spacing:-.045em;
+}
+
 .touch span{transition:transform .2s ease}
 .touch:hover span{transform:translateX(.25em)}
 
-/* sections */
-.sec{padding-top:clamp(3.5rem,6vw,6rem)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding:0 var(--pad) 1.5rem}
-.sec-head h2{margin:0;font-size:clamp(2.4rem,6vw,6rem);line-height:.95;font-weight:500;letter-spacing:-.06em}
-.sec-head p{margin:0;max-width:22ch;color:var(--muted);font-size:clamp(.9rem,1.1vw,1.2rem);text-align:right}
-.values{list-style:none;margin:0;padding:0;border-top:1px solid #000}
-.project-grid{--artH:clamp(190px,13vw,260px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,1.3vw,1.6rem);align-items:stretch;padding:0 var(--pad)}
-.project-card{grid-column:span 6;overflow:hidden;border:1px solid #d5d5d5;border-radius:20px;background:#fff;transition:border-color .2s ease,box-shadow .2s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+/* SECTIONS */
+
+.sec{
+  padding-top:clamp(3.5rem,6vw,6rem);
+}
+
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1rem;
+  padding:0 var(--pad) 1.5rem;
+}
+
+.sec-head h2{
+  margin:0;
+  font-size:clamp(2.2rem,4.8vw,5rem);
+  line-height:.98;
+  font-weight:500;
+  letter-spacing:-.06em;
+}
+
+.sec-head p{
+  margin:0;
+  max-width:22ch;
+  color:var(--muted);
+  font-size:clamp(.9rem,1vw,1.1rem);
+  text-align:right;
+}
+
+.values{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid #000;
+}
+
+/* PROJECTS */
+
+.project-grid{
+  --artH:clamp(190px,13vw,260px);
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(1rem,1.3vw,1.6rem);
+  align-items:stretch;
+  padding:0 var(--pad);
+}
+
+.project-card{
+  grid-column:span 6;
+  overflow:hidden;
+  border:1px solid #d5d5d5;
+  border-radius:20px;
+  background:#fff;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .32s cubic-bezier(.2,.8,.2,1);
+}
+
 .project-card:nth-child(3){grid-column:3/span 8}
-.project-card:hover,.project-card:focus-within{transform:translateY(-4px);border-color:#000;box-shadow:0 14px 32px rgba(0,0,0,.12)}
-.project-card:has(.project-details[open]){transform:translateY(-4px) scale(1.008);border-color:#000;box-shadow:0 18px 38px rgba(0,0,0,.16)}
-.project-art{position:relative;height:var(--artH);overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f1f1f1;border-bottom:1px solid #d5d5d5;transition:height .36s cubic-bezier(.2,.8,.2,1)}
-.project-card:has(.project-details[open]) .project-art{height:calc(var(--artH) - 24px)}
-.art-journal{background:#f7f7f7}.art-student{background:#e9e9e9}
-.terminal{width:min(82%,460px);padding:16px 18px 18px;border:1px solid #000;border-radius:11px;background:#fff;box-shadow:5px 5px 0 #000;transform:rotate(-1.5deg);transition:transform .28s ease}
-.terminal-bar{display:flex;gap:5px;padding-bottom:11px;border-bottom:1px solid #d5d5d5}
-.terminal-bar i{width:7px;height:7px;border-radius:50%;background:#bdbdbd}
-.terminal-content{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding-top:12px;font:clamp(12px,.85vw,15px)/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#666;letter-spacing:0}
-.terminal-content strong{color:#000;font-weight:600}
-.terminal-content .ok{padding:0 .45em;background:#000;color:#fff}
-.journal-page{width:min(72%,360px);min-height:160px;padding:19px 21px;border:1px solid #000;border-radius:4px;background:#fff;box-shadow:5px 5px 0 #000;transform:rotate(2deg);transition:transform .28s ease}
-.journal-title{margin:0 0 13px;color:#000;font-size:clamp(13px,.9vw,16px);font-weight:600;letter-spacing:-.01em}
-.journal-rule{height:1px;margin:9px 0;background:#d5d5d5}
-.journal-label{display:flex;justify-content:space-between;gap:8px;color:#777;font-size:clamp(10px,.7vw,13px)}
-.journal-label b{color:#000;font-weight:500}
-.journal-line{width:82%;height:4px;margin-top:11px;border-radius:2px;background:#d5d5d5}
-.journal-line.mid{width:70%}.journal-line.short{width:57%}
-.planner{width:min(84%,560px);display:grid;grid-template-columns:1fr 1.2fr;gap:13px;transform:rotate(-1deg);transition:transform .28s ease}
-.planner-panel{padding:14px 15px;border:1px solid #000;border-radius:8px;background:#fff;box-shadow:4px 4px 0 #000}
-.planner-title{margin:0 0 11px;color:#000;font-size:clamp(11px,.75vw,14px);font-weight:600}
-.planner-row{display:flex;align-items:center;gap:7px;padding:7px 0;border-top:1px solid #e3e3e3;color:#555;font-size:clamp(9px,.62vw,12px)}
-.planner-row i{width:8px;height:8px;border-radius:2px;background:#000}
+
+.project-card:hover,
+.project-card:focus-within{
+  transform:translateY(-4px);
+  border-color:#000;
+  box-shadow:0 14px 32px rgba(0,0,0,.12);
+}
+
+.project-card:has(.project-details[open]){
+  transform:translateY(-4px) scale(1.008);
+  border-color:#000;
+  box-shadow:0 18px 38px rgba(0,0,0,.16);
+}
+
+.project-art{
+  position:relative;
+  height:var(--artH);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f1f1f1;
+  border-bottom:1px solid #d5d5d5;
+  transition:height .36s cubic-bezier(.2,.8,.2,1);
+}
+
+.project-card:has(.project-details[open]) .project-art{
+  height:calc(var(--artH) - 24px);
+}
+
+.art-journal{background:#f7f7f7}
+.art-student{background:#e9e9e9}
+
+.terminal{
+  width:min(82%,460px);
+  padding:16px 18px 18px;
+  border:1px solid #000;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:5px 5px 0 #000;
+  transform:rotate(-1.5deg);
+  transition:transform .28s ease;
+}
+
+.terminal-bar{
+  display:flex;
+  gap:5px;
+  padding-bottom:11px;
+  border-bottom:1px solid #d5d5d5;
+}
+
+.terminal-bar i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#bdbdbd;
+}
+
+.terminal-content{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:5px 12px;
+  padding-top:12px;
+  font:clamp(12px,.85vw,15px)/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#666;
+  letter-spacing:0;
+}
+
+.terminal-content strong{
+  color:#000;
+  font-weight:600;
+}
+
+.terminal-content .ok{
+  padding:0 .45em;
+  background:#000;
+  color:#fff;
+}
+
+.journal-page{
+  width:min(72%,360px);
+  min-height:160px;
+  padding:19px 21px;
+  border:1px solid #000;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:5px 5px 0 #000;
+  transform:rotate(2deg);
+  transition:transform .28s ease;
+}
+
+.journal-title{
+  margin:0 0 13px;
+  color:#000;
+  font-size:clamp(13px,.9vw,16px);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+.journal-rule{
+  height:1px;
+  margin:9px 0;
+  background:#d5d5d5;
+}
+
+.journal-label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  color:#777;
+  font-size:clamp(10px,.7vw,13px);
+}
+
+.journal-label b{
+  color:#000;
+  font-weight:500;
+}
+
+.journal-line{
+  width:82%;
+  height:4px;
+  margin-top:11px;
+  border-radius:2px;
+  background:#d5d5d5;
+}
+
+.journal-line.mid{width:70%}
+.journal-line.short{width:57%}
+
+.planner{
+  width:min(84%,560px);
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:13px;
+  transform:rotate(-1deg);
+  transition:transform .28s ease;
+}
+
+.planner-panel{
+  padding:14px 15px;
+  border:1px solid #000;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:4px 4px 0 #000;
+}
+
+.planner-title{
+  margin:0 0 11px;
+  color:#000;
+  font-size:clamp(11px,.75vw,14px);
+  font-weight:600;
+}
+
+.planner-row{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 0;
+  border-top:1px solid #e3e3e3;
+  color:#555;
+  font-size:clamp(9px,.62vw,12px);
+}
+
+.planner-row i{
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  background:#000;
+}
+
 .planner-row:nth-child(3) i{background:#777}
 .planner-row:nth-child(4) i{background:#c4c4c4}
-.project-card:hover .terminal,.project-card:focus-within .terminal,.project-card:hover .journal-page,.project-card:focus-within .journal-page,.project-card:hover .planner,.project-card:focus-within .planner{transform:rotate(0) translateY(-2px)}
+
+.project-card:hover .terminal,
+.project-card:focus-within .terminal,
+.project-card:hover .journal-page,
+.project-card:focus-within .journal-page,
+.project-card:hover .planner,
+.project-card:focus-within .planner{
+  transform:rotate(0) translateY(-2px);
+}
+
 .project-content{padding:17px 18px 16px}
-.project-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.8rem}
-.project-card h3{margin:8px 0 6px;font-size:clamp(1.25rem,1.6vw,1.9rem);line-height:1.2;font-weight:500;letter-spacing:-.045em}
-.project-description{margin:0;color:#444;font-size:clamp(.9rem,.95vw,1.05rem);line-height:1.5;letter-spacing:-.02em}
-.card-actions{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:15px;font-size:.95rem}
-.project-details summary{width:max-content;cursor:pointer;list-style:none;font-weight:500}
+
+.project-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+.project-card h3{
+  margin:8px 0 6px;
+  font-size:clamp(1.25rem,1.6vw,1.9rem);
+  line-height:1.2;
+  font-weight:500;
+  letter-spacing:-.045em;
+}
+
+.project-description{
+  margin:0;
+  color:#444;
+  font-size:clamp(.9rem,.95vw,1.05rem);
+  line-height:1.5;
+  letter-spacing:-.02em;
+}
+
+.card-actions{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:15px;
+  font-size:.95rem;
+}
+
+.project-details summary{
+  width:max-content;
+  cursor:pointer;
+  list-style:none;
+  font-weight:500;
+}
+
 .project-details summary::-webkit-details-marker{display:none}
 .project-details summary:after{content:" +"}
 .project-details[open] summary:after{content:" \2212"}
-.project-details summary:hover,.project-link:hover{text-decoration:underline;text-underline-offset:4px}
-.project-details summary:focus-visible{outline:2px solid #0667c9;outline-offset:4px}
+
+.project-details summary:hover,
+.project-link:hover{
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+.project-details summary:focus-visible{
+  outline:2px solid #0667c9;
+  outline-offset:4px;
+}
+
 .morph-body{overflow:hidden;padding-top:10px}
-.morph-body p{max-width:560px;margin:0;color:var(--muted);font-size:.88rem;line-height:1.65;letter-spacing:-.01em}
-.morph-body p+p{margin-top:.5rem;color:#000}
-.project-link{white-space:nowrap;font-weight:500}
-.project-link .arrow{display:inline-block;transition:transform .16s ease}
+
+.morph-body p{
+  max-width:560px;
+  margin:0;
+  color:var(--muted);
+  font-size:.88rem;
+  line-height:1.65;
+  letter-spacing:-.01em;
+}
+
+.morph-body p+p{
+  margin-top:.5rem;
+  color:#000;
+}
+
+.project-link{
+  white-space:nowrap;
+  font-weight:500;
+}
+
+.project-link .arrow{
+  display:inline-block;
+  transition:transform .16s ease;
+}
+
 .project-link:hover .arrow{transform:translate(2px,-2px)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:2rem;padding:clamp(3.5rem,6vw,6rem) var(--pad) 0}
-.about h2{margin:0;font-size:clamp(1rem,1.25vw,1.4rem);font-weight:500}
-.about-copy{margin:0;font-size:clamp(1.45rem,3vw,3.2rem);line-height:1.08;letter-spacing:-.05em}
-.about-body{max-width:46ch;margin:2rem 0 0;color:#333;font-size:clamp(1rem,1.2vw,1.3rem);line-height:1.35;letter-spacing:-.03em}
+
+/* ABOUT */
+
+.about{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);
+  gap:2rem;
+  padding:clamp(3.5rem,6vw,6rem) var(--pad) 0;
+}
+
+.about h2{
+  margin:0;
+  font-size:clamp(1rem,1.25vw,1.4rem);
+  font-weight:500;
+}
+
+.about-copy{
+  margin:0;
+  font-size:clamp(1.45rem,3vw,3.2rem);
+  line-height:1.08;
+  letter-spacing:-.05em;
+}
+
+.about-body{
+  max-width:46ch;
+  margin:2rem 0 0;
+  color:#333;
+  font-size:clamp(1rem,1.2vw,1.3rem);
+  line-height:1.35;
+  letter-spacing:-.03em;
+}
+
 .about-body+.about-body{margin-top:1rem}
-.values li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 2rem;align-items:start;padding:1.6rem var(--pad);border-bottom:1px solid #000}
-.values h3{margin:0;font-size:clamp(1.6rem,3vw,3rem);line-height:1;font-weight:500;letter-spacing:-.05em}
-.values p{margin:0;font-size:clamp(1rem,1.25vw,1.35rem);line-height:1.3;letter-spacing:-.025em}
-.contact{padding:clamp(4rem,7vw,7rem) var(--pad) 3rem}
-.contact h2{margin:0;font-size:clamp(2.8rem,8vw,8rem);line-height:.9;font-weight:500;letter-spacing:-.07em}
-.contact p{max-width:34ch;margin:1.5rem 0 0;color:#444;font-size:clamp(1rem,1.3vw,1.5rem);line-height:1.25;letter-spacing:-.035em}
-.mail{display:inline-block;margin-top:2rem;border-bottom:3px solid #000;font-size:clamp(1.3rem,3.5vw,3.8rem);line-height:1.1;letter-spacing:-.05em;overflow-wrap:anywhere}
-.mail span{display:inline-block;transition:transform .2s ease}
+
+/* VALUES */
+
+.values li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:1rem 2rem;
+  align-items:center;
+  min-width:0;
+  padding:1.25rem var(--pad);
+  border-bottom:1px solid #000;
+  transition:background .25s ease,color .25s ease;
+}
+
+.values h3{
+  min-width:0;
+  margin:0;
+  font-size:clamp(1.4rem,2.5vw,2.6rem);
+  line-height:1.1;
+  font-weight:500;
+  letter-spacing:-.05em;
+}
+
+.values p{
+  min-width:0;
+  max-width:42ch;
+  margin:0;
+  font-size:clamp(.95rem,1.05vw,1.15rem);
+  line-height:1.4;
+  letter-spacing:-.025em;
+  overflow-wrap:break-word;
+}
+
+.values li:hover{
+  background:#000;
+  color:#fff;
+}
+
+/* CONTACT */
+
+.contact{
+  padding:clamp(4rem,7vw,7rem) var(--pad) 3rem;
+}
+
+.contact h2{
+  max-width:100%;
+  margin:0;
+  font-size:clamp(2.6rem,6vw,6rem);
+  line-height:.98;
+  font-weight:500;
+  letter-spacing:-.065em;
+  overflow-wrap:break-word;
+}
+
+.contact p{
+  max-width:34ch;
+  margin:1.5rem 0 0;
+  color:#444;
+  font-size:clamp(1rem,1.15vw,1.25rem);
+  line-height:1.35;
+  letter-spacing:-.035em;
+}
+
+.mail{
+  display:inline-block;
+  max-width:100%;
+  margin-top:2rem;
+  border-bottom:3px solid #000;
+  font-size:clamp(1.2rem,2.5vw,2.7rem);
+  line-height:1.1;
+  letter-spacing:-.05em;
+  overflow-wrap:anywhere;
+}
+
+.mail span{
+  display:inline-block;
+  transition:transform .2s ease;
+}
+
 .mail:hover span{transform:translate(.15em,-.15em)}
-.social{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2rem;font-size:clamp(1rem,1.3vw,1.4rem);letter-spacing:-.03em}
+
+.social{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem 2rem;
+  margin-top:2rem;
+  font-size:clamp(1rem,1.15vw,1.3rem);
+  letter-spacing:-.03em;
+}
+
 .social a{border-bottom:2px solid transparent}
 .social a:hover{border-color:#000}
-footer{display:flex;justify-content:space-between;gap:1rem;padding:1.25rem var(--pad) 1.5rem;border-top:1px solid #000;color:var(--muted);font-size:.9rem}
+
+/* FOOTER */
+
+footer{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1.25rem var(--pad) 1.5rem;
+  border-top:1px solid #000;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
 footer a:hover{color:#000}
 
-/* motion */
-.bob{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+/* MOTION */
+
+.bob{
+  display:inline-block;
+  animation:bob 1.6s ease-in-out infinite;
+}
+
 .terminal{animation:float 5.2s ease-in-out infinite}
 .journal-page{animation:float 6s ease-in-out -2s infinite}
 .planner{animation:float 5.6s ease-in-out -1s infinite}
-.values li{transition:background .25s ease,color .25s ease}
-.values li:hover{background:#000;color:#fff}
-.js .rv{opacity:0;translate:0 28px;transition:opacity .8s ease var(--rd,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
-.js .rv.in{opacity:1;translate:none}
-.js .project-card.rv{transition:opacity .8s ease var(--rd,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s),border-color .2s ease,box-shadow .2s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
-.js .values li.rv{transition:opacity .8s ease var(--rd,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s),background .25s ease,color .25s ease}
+
+.js .rv{
+  opacity:0;
+  translate:0 28px;
+  transition:
+    opacity .8s ease var(--rd,0s),
+    translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s);
+}
+
+.js .rv.in{
+  opacity:1;
+  translate:none;
+}
+
+.js .project-card.rv{
+  transition:
+    opacity .8s ease var(--rd,0s),
+    translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s),
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .32s cubic-bezier(.2,.8,.2,1);
+}
+
+.js .values li.rv{
+  transition:
+    opacity .8s ease var(--rd,0s),
+    translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s),
+    background .25s ease,
+    color .25s ease;
+}
+
 @keyframes unveil{to{clip-path:inset(0)}}
+@keyframes drift-left{to{left:19vw}}
 @keyframes settle{from{transform:scale(1.28)}}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05)}}
 @keyframes float{50%{translate:0 -7px}}
 @keyframes bob{50%{translate:0 4px}}
-/* contact dialog */
-.modal{width:min(60vw,1080px);max-width:calc(100% - 2rem);max-height:calc(100svh - 2rem);padding:0;border:0;border-radius:2px;background:#fff;color:#000;overflow:auto}
+
+/* CONTACT DIALOG */
+
+.modal{
+  width:min(60vw,1080px);
+  max-width:calc(100% - 2rem);
+  max-height:calc(100svh - 2rem);
+  padding:0;
+  border:0;
+  border-radius:2px;
+  background:#fff;
+  color:#000;
+  overflow:auto;
+}
+
 .modal::backdrop{background:rgba(0,0,0,.52)}
+
 .modal[open]{animation:pop .32s cubic-bezier(.2,.8,.2,1)}
 .modal[open]::backdrop{animation:fade .32s ease}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}}
+
+@keyframes pop{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+}
+
 @keyframes fade{from{opacity:0}}
-.modal-body{position:relative;display:grid;grid-template-columns:minmax(0,16vw) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem) clamp(1.25rem,3vw,3.5rem);padding:clamp(1.25rem,3vw,3.5rem)}
-.modal-close{position:absolute;top:clamp(1rem,2.6vw,3.2rem);right:clamp(1rem,3vw,3.6rem);padding:.2em .4em;border:0;background:none;color:#000;font:inherit;font-size:1.7rem;font-weight:500;line-height:1;cursor:pointer}
-.modal h2{grid-column:1/-1;max-width:11em;margin:0;font-size:clamp(2rem,3.8vw,4.5rem);line-height:.95;font-weight:500;letter-spacing:-.06em}
-.dlg-img{aspect-ratio:1;overflow:hidden;border-radius:2px;background:#111}
-.dlg-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:49.5% 44%;filter:grayscale(1)}
+
+.modal-body{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,16vw) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,4rem) clamp(1.25rem,3vw,3.5rem);
+  padding:clamp(1.25rem,3vw,3.5rem);
+}
+
+.modal-close{
+  position:absolute;
+  top:clamp(1rem,2.6vw,3.2rem);
+  right:clamp(1rem,3vw,3.6rem);
+  padding:.2em .4em;
+  border:0;
+  background:none;
+  color:#000;
+  font:inherit;
+  font-size:1.7rem;
+  font-weight:500;
+  line-height:1;
+  cursor:pointer;
+}
+
+.modal h2{
+  grid-column:1/-1;
+  max-width:11em;
+  margin:0;
+  font-size:clamp(2rem,3.8vw,4.5rem);
+  line-height:.95;
+  font-weight:500;
+  letter-spacing:-.06em;
+}
+
+.dlg-img{
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:2px;
+  background:#111;
+}
+
+.dlg-img img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.9);
+  transform-origin:49.5% 44%;
+  filter:grayscale(1);
+}
+
 .dlg-text{align-self:end}
-.dlg-text p{max-width:42ch;margin:0 0 1.1rem;font-size:clamp(.95rem,1.1vw,1.25rem);line-height:1.3;letter-spacing:-.03em}
-.dlg-links{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.8rem 2rem;margin-top:1.6rem;font-size:clamp(1rem,1.2vw,1.3rem);letter-spacing:-.03em}
+
+.dlg-text p{
+  max-width:42ch;
+  margin:0 0 1.1rem;
+  font-size:clamp(.95rem,1.1vw,1.25rem);
+  line-height:1.3;
+  letter-spacing:-.03em;
+}
+
+.dlg-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.8rem 2rem;
+  margin-top:1.6rem;
+  font-size:clamp(1rem,1.2vw,1.3rem);
+  letter-spacing:-.03em;
+}
+
 .dlg-mail{border-bottom:2px solid #000}
 .dlg-social{display:flex;gap:1.4rem}
 .dlg-social a{border-bottom:2px solid transparent}
 .dlg-social a:hover{border-color:#000}
+
+/* TABLET */
+
+@media(max-width:900px){
+
+  .nav{margin-right:1rem}
+
+  .values li{
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:1rem;
+  }
+
+  .contact h2{
+    font-size:clamp(2.5rem,7vw,5rem);
+  }
+}
+
+/* MOBILE */
+
 @media(max-width:700px){
-.nav{margin-right:0;gap:.9rem;font-size:.9rem}
-.nav .ext,.talk,.scroll,.sub{display:none}
-.hero{min-height:max(100svh,38rem)}
-.art{top:6.5rem;left:26vw;width:62vw}
-.hero h1{top:7.2rem;font-size:15vw}
-.l1{--x:32vw}.l2{--x:4vw}.l3{--x:16vw}
-.intro{bottom:4.6rem;max-width:calc(100% - 2*var(--pad))}
-.lede{font-size:1.3rem}
-.touch{font-size:1.4rem}
-.sec-head{flex-direction:column;align-items:flex-start}
-.sec-head p{max-width:none;text-align:left}
-.project-grid{grid-template-columns:1fr}
-.project-card,.project-card:nth-child(3){grid-column:1}
-.project-art{height:190px}
-.project-card:has(.project-details[open]) .project-art{height:170px}
-.about{grid-template-columns:1fr;gap:1rem}
-.values li{grid-template-columns:1fr}
-.modal{width:calc(100% - 2rem)}
-.modal-body{grid-template-columns:1fr;gap:1.5rem}
-.modal h2{padding-right:2rem}
-.dlg-img{display:none}
+
+  .nav{
+    margin-right:0;
+    gap:.9rem;
+    font-size:.9rem;
+  }
+
+  .nav .ext,.talk,.scroll,.sub{display:none}
+
+  .hero{min-height:max(100svh,38rem)}
+
+  .art{
+    top:6.5rem;
+    left:26vw;
+    width:62vw;
+    animation:unveil 1.1s cubic-bezier(.7,0,.2,1) .05s forwards;
+  }
+
+  .hero h1{
+    top:7.2rem;
+    font-size:15vw;
+  }
+
+  .l1{--x:32vw}
+  .l2{--x:4vw}
+  .l3{--x:16vw}
+
+  .intro{
+    bottom:4.6rem;
+    max-width:calc(100% - 2*var(--pad));
+  }
+
+  .lede{font-size:1.3rem}
+  .touch{font-size:1.4rem}
+
+  .sec-head{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .sec-head h2{
+    font-size:clamp(2.2rem,9vw,3.5rem);
+  }
+
+  .sec-head p{
+    max-width:none;
+    text-align:left;
+  }
+
+  .project-grid{grid-template-columns:1fr}
+
+  .project-card,
+  .project-card:nth-child(3){
+    grid-column:1;
+  }
+
+  .project-art{height:190px}
+
+  .project-card:has(.project-details[open]) .project-art{
+    height:170px;
+  }
+
+  .about{
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+
+  .values li{
+    grid-template-columns:1fr;
+    gap:.65rem;
+    padding:1.2rem var(--pad);
+  }
+
+  .values h3{font-size:1.65rem}
+  .values p{font-size:1rem}
+
+  .contact{padding-top:4rem}
+
+  .contact h2{
+    font-size:clamp(2.5rem,10vw,4rem);
+    line-height:.98;
+  }
+
+  .contact p{font-size:1rem}
+
+  .mail{font-size:clamp(1.15rem,5vw,1.8rem)}
+
+  .modal{width:calc(100% - 2rem)}
+
+  .modal-body{
+    grid-template-columns:1fr;
+    gap:1.5rem;
+  }
+
+  .modal h2{padding-right:2rem}
+  .dlg-img{display:none}
 }
+
+/* REDUCED MOTION */
+
 @media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.line>span{animation:none;transform:none}
-.art{clip-path:none;animation:none}
-.art img,.bob,.terminal,.journal-page,.planner{animation:none}
-.js .rv{opacity:1;translate:none;transition:none}
-.touch span,.mail span,.project-art,.project-link .arrow{transition:none}
-.project-card,.project-card:hover,.project-card:focus-within,.project-card:has(.project-details[open]){transform:none!important}
-.project-card:has(.project-details[open]) .project-art{height:var(--artH)!important}
-.modal[open],.modal[open]::backdrop{animation:none}
+
+  html{scroll-behavior:auto}
+
+  .line>span{
+    animation:none;
+    transform:none;
+  }
+
+  .art{
+    clip-path:none;
+    animation:none;
+  }
+
+  .art img,
+  .bob,
+  .terminal,
+  .journal-page,
+  .planner{
+    animation:none;
+  }
+
+  .js .rv{
+    opacity:1;
+    translate:none;
+    transition:none;
+  }
+
+  .touch span,
+  .mail span,
+  .project-art,
+  .project-link .arrow{
+    transition:none;
+  }
+
+  .project-card,
+  .project-card:hover,
+  .project-card:focus-within,
+  .project-card:has(.project-details[open]){
+    transform:none!important;
+  }
+
+  .project-card:has(.project-details[open]) .project-art{
+    height:var(--artH)!important;
+  }
+
+  .modal[open],
+  .modal[open]::backdrop{
+    animation:none;
+  }
 }
+
 </style>
 </head>
+
 <body>
 <div class="page">
+
 <header class="site-header">
-<a class="brand" href="#top">Munyaradzi<br>Mereki</a>
-<nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a class="ext" href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
-<a class="talk" href="mailto:h264580a@hit.ac.zw" data-open-contact>Let’s talk</a>
+  <a class="brand" href="#top">Munyaradzi<br>Mereki</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="ext" href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </nav>
+
+  <a class="talk" href="mailto:h264580a@hit.ac.zw" data-open-contact>Let’s talk</a>
 </header>
 
 <main id="top">
+
 <section class="hero">
-<div class="art"><img src="hero-corridor.jpg" width="1000" height="1000" alt="Black and white photograph of a concrete colonnade with sharp bands of light and shadow stretching toward a dark doorway" fetchpriority="high" decoding="async"></div>
-<h1><span class="sr">Munyaradzi Mereki: </span><span class="line l1"><span>Learn.</span></span><span class="line l2"><span>Build.</span></span><span class="line l3"><span>Repeat.</span></span></h1>
-<div class="intro">
-<p class="role">Computer Science student and developer</p>
-<p class="lede">Building a foundation in computer science through curiosity, experimentation and practical work.</p>
-<p class="sub">I study Computer Science at Harare Institute of Technology. I explore programming, web development and the process of turning ideas into working software.</p>
-</div>
-<a class="scroll" href="#work">Scroll <span class="bob">↓</span></a>
-<a class="touch" href="mailto:h264580a@hit.ac.zw" data-open-contact>Get in touch <span aria-hidden="true">→</span></a>
+
+  <div class="art">
+    <img
+      src="hero-corridor.jpg"
+      width="1000"
+      height="1000"
+      alt="Black and white photograph of a concrete colonnade with sharp bands of light and shadow stretching toward a dark doorway"
+      fetchpriority="high"
+      decoding="async">
+  </div>
+
+  <h1>
+    <span class="sr">Munyaradzi Mereki: </span>
+    <span class="line l1"><span>Learn.</span></span>
+    <span class="line l2"><span>Build.</span></span>
+    <span class="line l3"><span>Repeat.</span></span>
+  </h1>
+
+  <div class="intro">
+    <p class="role">Computer Science student and developer</p>
+    <p class="lede">Building a foundation in computer science through curiosity, experimentation and practical work.</p>
+    <p class="sub">I study Computer Science at Harare Institute of Technology. I explore programming, web development and the process of turning ideas into working software.</p>
+  </div>
+
+  <a class="scroll" href="#work">Scroll <span class="bob">↓</span></a>
+  <a class="touch" href="mailto:h264580a@hit.ac.zw" data-open-contact>Get in touch <span aria-hidden="true">→</span></a>
+
 </section>
 
 <section class="sec" id="work" aria-labelledby="work-heading">
-<div class="sec-head"><h2 id="work-heading">Selected work</h2><p>A small selection from my GitHub.</p></div>
-<div class="project-grid">
-<article class="project-card"><div class="project-art art-visa" role="img" aria-label="Illustration of example Visa Day Calculator output"><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i></div><div class="terminal-content"><span>total days used</span><strong data-count="67">67</strong><span>days remaining</span><strong data-count="23">23</strong><span>status</span><strong class="ok">entry allowed</strong></div></div></div><div class="project-content"><div class="project-meta"><span>01 · Python application</span><span>Rolling 365 days</span></div><h3>Visa Day Calculator</h3><p class="project-description">A tool for tracking visits and counting days in a country over a rolling 365-day period.</p><div class="card-actions"><details class="project-details"><summary>How it works</summary><div class="morph-body"><p>It stores visitor records in a CSV file, counts overlapping visits in the rolling window, and reports whether the 90-day stay limit has been reached. The visual above uses the example output in the project README.</p><p>Python, CSV, logic</p></div></details><a class="project-link" href="https://github.com/theboy4l/visa-day-calculator-" target="_blank" rel="noopener noreferrer">View project <span class="arrow" aria-hidden="true">↗</span></a></div></div></article>
-<article class="project-card"><div class="project-art art-journal" role="img" aria-label="Illustration of a learning journal page"><div class="journal-page"><p class="journal-title">CS50W · Learning notes</p><div class="journal-label"><span>Week 0</span><b>concepts</b></div><div class="journal-rule"></div><div class="journal-label"><span>research sources</span><b>notes</b></div><div class="journal-line"></div><div class="journal-line mid"></div><div class="journal-line short"></div></div></div><div class="project-content"><div class="project-meta"><span>02 · Course journal</span><span>CS50W</span></div><h3>CS50W Learning Journal</h3><p class="project-description">Notes and reflections from working through Harvard’s web programming course.</p><div class="card-actions"><details class="project-details"><summary>What’s inside</summary><div class="morph-body"><p>A public record of course concepts, research sources, experiments, and reflections from learning web programming with Python and JavaScript.</p><p>HTML, CSS, Django, JavaScript</p></div></details><a class="project-link" href="https://github.com/theboy4l/cs50w-learning-journal" target="_blank" rel="noopener noreferrer">Read journal <span class="arrow" aria-hidden="true">↗</span></a></div></div></article>
-<article class="project-card"><div class="project-art art-student" role="img" aria-label="Illustration of Student Life Manager sections"><div class="planner"><div class="planner-panel"><p class="planner-title">Student Life Manager</p><div class="planner-row"><i></i><span>Tasks</span></div><div class="planner-row"><i></i><span>Timetable</span></div><div class="planner-row"><i></i><span>Budget</span></div></div><div class="planner-panel"><p class="planner-title">Study plan</p><div class="planner-row"><i></i><span>Study sessions</span></div><div class="planner-row"><i></i><span>GPA calculator</span></div><div class="planner-row"><i></i><span>Python · CS50P</span></div></div></div></div><div class="project-content"><div class="project-meta"><span>03 · Python coursework</span><span>CS50P</span></div><h3>CS50P</h3><p class="project-description">My exercises and projects from Harvard’s Introduction to Programming with Python.</p><div class="card-actions"><details class="project-details"><summary>Featured project</summary><div class="morph-body"><p>Student Life Manager is a command-line application from the course, bringing together tasks, timetables, budgeting, study sessions, and GPA calculations.</p><p>Python, problem solving</p></div></details><a class="project-link" href="https://github.com/theboy4l/CS50P" target="_blank" rel="noopener noreferrer">View coursework <span class="arrow" aria-hidden="true">↗</span></a></div></div></article>
-</div>
+
+  <div class="sec-head">
+    <h2 id="work-heading">Selected work</h2>
+    <p>A small selection from my GitHub.</p>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project-card">
+
+      <div class="project-art art-visa" role="img" aria-label="Illustration of example Visa Day Calculator output">
+        <div class="terminal">
+          <div class="terminal-bar"><i></i><i></i><i></i></div>
+          <div class="terminal-content">
+            <span>total days used</span>
+            <strong data-count="67">67</strong>
+            <span>days remaining</span>
+            <strong data-count="23">23</strong>
+            <span>status</span>
+            <strong class="ok">entry allowed</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="project-meta">
+          <span>01 · Python application</span>
+          <span>Rolling 365 days</span>
+        </div>
+
+        <h3>Visa Day Calculator</h3>
+
+        <p class="project-description">A tool for tracking visits and counting days in a country over a rolling 365-day period.</p>
+
+        <div class="card-actions">
+
+          <details class="project-details">
+            <summary>How it works</summary>
+            <div class="morph-body">
+              <p>It stores visitor records in a CSV file, counts overlapping visits in the rolling window, and reports whether the 90-day stay limit has been reached. The visual above uses the example output in the project README.</p>
+              <p>Python, CSV, logic</p>
+            </div>
+          </details>
+
+          <a class="project-link" href="https://github.com/theboy4l/visa-day-calculator-" target="_blank" rel="noopener noreferrer">
+            View project <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card">
+
+      <div class="project-art art-journal" role="img" aria-label="Illustration of a learning journal page">
+        <div class="journal-page">
+          <p class="journal-title">CS50W · Learning notes</p>
+          <div class="journal-label"><span>Week 0</span><b>concepts</b></div>
+          <div class="journal-rule"></div>
+          <div class="journal-label"><span>research sources</span><b>notes</b></div>
+          <div class="journal-line"></div>
+          <div class="journal-line mid"></div>
+          <div class="journal-line short"></div>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="project-meta">
+          <span>02 · Course journal</span>
+          <span>CS50W</span>
+        </div>
+
+        <h3>CS50W Learning Journal</h3>
+
+        <p class="project-description">Notes and reflections from working through Harvard’s web programming course.</p>
+
+        <div class="card-actions">
+
+          <details class="project-details">
+            <summary>What’s inside</summary>
+            <div class="morph-body">
+              <p>A public record of course concepts, research sources, experiments, and reflections from learning web programming with Python and JavaScript.</p>
+              <p>HTML, CSS, Django, JavaScript</p>
+            </div>
+          </details>
+
+          <a class="project-link" href="https://github.com/theboy4l/cs50w-learning-journal" target="_blank" rel="noopener noreferrer">
+            Read journal <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card">
+
+      <div class="project-art art-student" role="img" aria-label="Illustration of Student Life Manager sections">
+        <div class="planner">
+
+          <div class="planner-panel">
+            <p class="planner-title">Student Life Manager</p>
+            <div class="planner-row"><i></i><span>Tasks</span></div>
+            <div class="planner-row"><i></i><span>Timetable</span></div>
+            <div class="planner-row"><i></i><span>Budget</span></div>
+          </div>
+
+          <div class="planner-panel">
+            <p class="planner-title">Study plan</p>
+            <div class="planner-row"><i></i><span>Study sessions</span></div>
+            <div class="planner-row"><i></i><span>GPA calculator</span></div>
+            <div class="planner-row"><i></i><span>Python · CS50P</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="project-meta">
+          <span>03 · Python coursework</span>
+          <span>CS50P</span>
+        </div>
+
+        <h3>CS50P</h3>
+
+        <p class="project-description">My exercises and projects from Harvard’s Introduction to Programming with Python.</p>
+
+        <div class="card-actions">
+
+          <details class="project-details">
+            <summary>Featured project</summary>
+            <div class="morph-body">
+              <p>Student Life Manager is a command-line application from the course, bringing together tasks, timetables, budgeting, study sessions, and GPA calculations.</p>
+              <p>Python, problem solving</p>
+            </div>
+          </details>
+
+          <a class="project-link" href="https://github.com/theboy4l/CS50P" target="_blank" rel="noopener noreferrer">
+            View coursework <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </article>
+
+  </div>
 </section>
 
 <section class="about" id="about" aria-labelledby="about-heading">
-<h2 id="about-heading">About</h2>
-<div>
-<p class="about-copy">I’m Munyaradzi, a Computer Science student at Harare Institute of Technology and a CS50P graduate.</p>
-<p class="about-body">I’m interested in understanding how software works, why things are built the way they are, and how technology can solve practical problems.</p>
-<p class="about-body">My approach is simple: stay curious, experiment, make mistakes, understand them and keep refining. Right now I’m building my foundations in Python, HTML, CSS, JavaScript and Django.</p>
-</div>
+
+  <h2 id="about-heading">About</h2>
+
+  <div>
+    <p class="about-copy">I’m Munyaradzi, a Computer Science student at Harare Institute of Technology and a CS50P graduate.</p>
+
+    <p class="about-body">I’m interested in understanding how software works, why things are built the way they are, and how technology can solve practical problems.</p>
+
+    <p class="about-body">My approach is simple: stay curious, experiment, make mistakes, understand them and keep refining. Right now I’m building my foundations in Python, HTML, CSS, JavaScript and Django.</p>
+  </div>
+
 </section>
 
 <section class="sec" id="values" aria-labelledby="values-heading">
-<div class="sec-head"><h2 id="values-heading">What I value</h2></div>
-<ul class="values">
-<li><h3>Curiosity</h3><p>Asking questions, exploring unfamiliar ideas and understanding how things work.</p></li>
-<li><h3>Honesty</h3><p>Being honest about what I know, what I don’t know and what I still need to learn.</p></li>
-<li><h3>Craft</h3><p>Taking time to understand details and improve the quality of what I create.</p></li>
-<li><h3>Patience</h3><p>Understanding that meaningful progress takes consistency, time and experimentation.</p></li>
-</ul>
+
+  <div class="sec-head">
+    <h2 id="values-heading">What I value</h2>
+  </div>
+
+  <ul class="values">
+
+    <li>
+      <h3>Curiosity</h3>
+      <p>Asking questions, exploring unfamiliar ideas and understanding how things work.</p>
+    </li>
+
+    <li>
+      <h3>Honesty</h3>
+      <p>Being honest about what I know, what I don’t know and what I still need to learn.</p>
+    </li>
+
+    <li>
+      <h3>Craft</h3>
+      <p>Taking time to understand details and improve the quality of what I create.</p>
+    </li>
+
+    <li>
+      <h3>Patience</h3>
+      <p>Understanding that meaningful progress takes consistency, time and experimentation.</p>
+    </li>
+
+  </ul>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-heading">
-<h2 id="contact-heading">Have something in mind?</h2>
-<p>I’m open to conversations about technology, software development, projects and ideas.</p>
-<a class="mail" href="mailto:h264580a@hit.ac.zw">h264580a@hit.ac.zw <span aria-hidden="true">↗</span></a>
-<div class="social">
-<a href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub: theboy4l ↗</a>
-<a href="https://www.linkedin.com/in/munyaradzi-mereki-490129342/" target="_blank" rel="noopener noreferrer">LinkedIn: Munyaradzi Mereki ↗</a>
-</div>
+
+  <h2 id="contact-heading">Have something in mind?</h2>
+
+  <p>I’m open to conversations about technology, software development, projects and ideas.</p>
+
+  <a class="mail" href="mailto:h264580a@hit.ac.zw">
+    h264580a@hit.ac.zw <span aria-hidden="true">↗</span>
+  </a>
+
+  <div class="social">
+    <a href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub: theboy4l ↗</a>
+    <a href="https://www.linkedin.com/in/munyaradzi-mereki-490129342/" target="_blank" rel="noopener noreferrer">LinkedIn: Munyaradzi Mereki ↗</a>
+  </div>
+
 </section>
+
 </main>
 
-<footer><span>Munyaradzi Mereki, 2026</span><a href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></footer>
+<footer>
+  <span>Munyaradzi Mereki, 2026</span>
+  <a href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+</footer>
+
 </div>
 
 <dialog class="modal" id="contact-dialog" aria-labelledby="dlg-title">
-<div class="modal-body">
-<button class="modal-close" type="button" aria-label="Close">×</button>
-<h2 id="dlg-title">Let’s build something together.</h2>
-<div class="dlg-img"><img src="hero-corridor.jpg" width="1000" height="1000" alt="" loading="lazy" decoding="async"></div>
-<div class="dlg-text">
-<p>I’m open to conversations about technology, software development, projects and ideas.</p>
-<p>No need to overthink it. A hello, a question or a collaboration is welcome here.</p>
-<div class="dlg-links">
-<a class="dlg-mail" href="mailto:h264580a@hit.ac.zw">h264580a@hit.ac.zw</a>
-<span class="dlg-social"><a href="https://www.linkedin.com/in/munyaradzi-mereki-490129342/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-</div>
-</div>
-</div>
+
+  <div class="modal-body">
+
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+
+    <h2 id="dlg-title">Let’s build something together.</h2>
+
+    <div class="dlg-img">
+      <img src="hero-corridor.jpg" width="1000" height="1000" alt="" loading="lazy" decoding="async">
+    </div>
+
+    <div class="dlg-text">
+      <p>I’m open to conversations about technology, software development, projects and ideas.</p>
+      <p>No need to overthink it. A hello, a question or a collaboration is welcome here.</p>
+
+      <div class="dlg-links">
+        <a class="dlg-mail" href="mailto:h264580a@hit.ac.zw">h264580a@hit.ac.zw</a>
+
+        <span class="dlg-social">
+          <a href="https://www.linkedin.com/in/munyaradzi-mereki-490129342/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/theboy4l" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </div>
+    </div>
+
+  </div>
 </dialog>
 
 <script>
+
+/* NAVIGATION */
+
 const links=[...document.querySelectorAll('.nav a[href^="#"]')];
 const secs=links.map(a=>document.querySelector(a.hash));
+
 const mark=()=>{
-  const m=innerHeight*.5;let cur=null;
-  secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<=m)cur=s});
-  links.forEach(a=>{if(cur&&a.hash==='#'+cur.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-};
-addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
-const art=document.querySelector('.art');
-if(art&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  addEventListener('scroll',()=>{art.style.transform='translateY('+Math.min(scrollY,innerHeight)*.15+'px)'},{passive:true});
-}
-document.querySelectorAll('.project-details').forEach(details=>{
-  const summary=details.querySelector('summary'),content=details.querySelector('.morph-body');
-  if(!summary||!content)return;
-  const reset=()=>{content.style.height='';content.style.opacity='';content.style.transform='';details.dataset.morphing='false'};
-  summary.addEventListener('click',e=>{
-    e.preventDefault();
-    if(details.dataset.morphing==='true')return;
-    const opening=!details.open;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){details.open=opening;return}
-    details.dataset.morphing='true';
-    const ease='cubic-bezier(.2,.8,.2,1)';
-    if(opening){
-      details.open=true;
-      const h=content.scrollHeight;
-      content.animate([{height:'0px',opacity:0,transform:'translateY(-8px)'},{height:h+'px',opacity:1,transform:'translateY(0)'}],{duration:380,easing:ease}).onfinish=reset;
+  const m=innerHeight*.5;
+  let cur=null;
+
+  secs.forEach(s=>{
+    if(s&&s.getBoundingClientRect().top<=m)cur=s;
+  });
+
+  links.forEach(a=>{
+    if(cur&&a.hash==='#'+cur.id){
+      a.setAttribute('aria-current','location');
     }else{
-      const h=content.getBoundingClientRect().height;
-      content.animate([{height:h+'px',opacity:1,transform:'translateY(0)'},{height:'0px',opacity:0,transform:'translateY(-8px)'}],{duration:330,easing:ease}).onfinish=()=>{details.open=false;reset()};
+      a.removeAttribute('aria-current');
     }
   });
+};
+
+addEventListener('scroll',mark,{passive:true});
+addEventListener('resize',mark);
+mark();
+
+
+/* HERO IMAGE SCROLL */
+
+const art=document.querySelector('.art');
+
+if(art&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+
+  addEventListener('scroll',()=>{
+    art.style.transform='translateY('+Math.min(scrollY,innerHeight)*.15+'px)';
+  },{passive:true});
+
+}
+
+
+/* PROJECT DETAILS ANIMATION */
+
+document.querySelectorAll('.project-details').forEach(details=>{
+
+  const summary=details.querySelector('summary');
+  const content=details.querySelector('.morph-body');
+
+  if(!summary||!content)return;
+
+  const reset=()=>{
+    content.style.height='';
+    content.style.opacity='';
+    content.style.transform='';
+    details.dataset.morphing='false';
+  };
+
+  summary.addEventListener('click',e=>{
+
+    e.preventDefault();
+
+    if(details.dataset.morphing==='true')return;
+
+    const opening=!details.open;
+
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+      details.open=opening;
+      return;
+    }
+
+    details.dataset.morphing='true';
+
+    const ease='cubic-bezier(.2,.8,.2,1)';
+
+    if(opening){
+
+      details.open=true;
+
+      const h=content.scrollHeight;
+
+      content.animate([
+        {height:'0px',opacity:0,transform:'translateY(-8px)'},
+        {height:h+'px',opacity:1,transform:'translateY(0)'}
+      ],{
+        duration:380,
+        easing:ease
+      }).onfinish=reset;
+
+    }else{
+
+      const h=content.getBoundingClientRect().height;
+
+      content.animate([
+        {height:h+'px',opacity:1,transform:'translateY(0)'},
+        {height:'0px',opacity:0,transform:'translateY(-8px)'}
+      ],{
+        duration:330,
+        easing:ease
+      }).onfinish=()=>{
+        details.open=false;
+        reset();
+      };
+
+    }
+
+  });
+
 });
+
+
+/* HERO POINTER MOVEMENT */
+
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero=document.querySelector('.hero');
+
 if(hero&&art&&!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+
   const lines=[...document.querySelectorAll('.line')];
+
   hero.addEventListener('pointermove',e=>{
-    const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+
+    const r=hero.getBoundingClientRect();
+
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+
     art.style.translate=(-x*28)+'px '+(-y*28)+'px';
-    lines.forEach((l,i)=>{l.style.translate=(x*(14+i*8))+'px '+(y*6)+'px'});
+
+    lines.forEach((l,i)=>{
+      l.style.translate=(x*(14+i*8))+'px '+(y*6)+'px';
+    });
+
   });
-  hero.addEventListener('pointerleave',()=>{art.style.translate='';lines.forEach(l=>{l.style.translate=''})});
+
+  hero.addEventListener('pointerleave',()=>{
+
+    art.style.translate='';
+
+    lines.forEach(l=>{
+      l.style.translate='';
+    });
+
+  });
+
 }
+
+
+/* SCROLL REVEAL */
+
 if(!calm){
-  const groups=['.sec-head','.about-copy','.about-body','.values li','.project-card','.contact h2','.contact p','.mail','.social'];
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  groups.forEach(g=>document.querySelectorAll(g).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--rd',(i%4)*.1+'s');io.observe(el)}));
+
+  const groups=[
+    '.sec-head',
+    '.about-copy',
+    '.about-body',
+    '.values li',
+    '.project-card',
+    '.contact h2',
+    '.contact p',
+    '.mail',
+    '.social'
+  ];
+
+  const io=new IntersectionObserver(es=>{
+
+    es.forEach(en=>{
+
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+
+    });
+
+  },{
+    threshold:.15,
+    rootMargin:'0px 0px -6% 0px'
+  });
+
+  groups.forEach(g=>{
+
+    document.querySelectorAll(g).forEach((el,i)=>{
+
+      el.classList.add('rv');
+      el.style.setProperty('--rd',(i%4)*.1+'s');
+
+      io.observe(el);
+
+    });
+
+  });
+
+
+  /* PROJECT NUMBER COUNTERS */
+
   const nums=[...document.querySelectorAll('[data-count]')];
-  const co=new IntersectionObserver(es=>es.forEach(en=>{
-    if(!en.isIntersecting)return;co.unobserve(en.target);
-    const el=en.target,to=+el.dataset.count,t0=performance.now();
-    const tick=t=>{const p=Math.min((t-t0)/1300,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
-    requestAnimationFrame(tick);
-  }),{threshold:.6});
-  nums.forEach(el=>{el.textContent='0';co.observe(el)});
+
+  const co=new IntersectionObserver(es=>{
+
+    es.forEach(en=>{
+
+      if(!en.isIntersecting)return;
+
+      co.unobserve(en.target);
+
+      const el=en.target;
+      const to=+el.dataset.count;
+      const t0=performance.now();
+
+      const tick=t=>{
+
+        const p=Math.min((t-t0)/1300,1);
+
+        el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+
+        if(p<1)requestAnimationFrame(tick);
+
+      };
+
+      requestAnimationFrame(tick);
+
+    });
+
+  },{threshold:.6});
+
+  nums.forEach(el=>{
+    el.textContent='0';
+    co.observe(el);
+  });
+
 }
+
+
+/* CONTACT DIALOG */
+
 const dlg=document.getElementById('contact-dialog');
+
 if(dlg&&typeof dlg.showModal==='function'){
-  document.querySelectorAll('[data-open-contact]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();dlg.showModal()}));
-  dlg.querySelector('.modal-close').addEventListener('click',()=>dlg.close());
-  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+  document.querySelectorAll('[data-open-contact]').forEach(a=>{
+
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      dlg.showModal();
+    });
+
+  });
+
+  dlg.querySelector('.modal-close').addEventListener('click',()=>{
+    dlg.close();
+  });
+
+  dlg.addEventListener('click',e=>{
+    if(e.target===dlg)dlg.close();
+  });
+
 }
+
 </script>
+
 </body>
 </html>
