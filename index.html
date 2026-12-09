@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -40,6 +39,10 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap">
+
 <script>document.documentElement.classList.add("js")</script>
 
 <style>
@@ -47,6 +50,10 @@
   color-scheme:light;
   --muted:#6d6d70;
   --pad:clamp(1rem,1.3vw,1.6rem);
+
+  /* hero image: starting position and size */
+  --art-left:33.7vw;
+  --art-size:24vw;
 }
 
 *{box-sizing:border-box}
@@ -105,6 +112,9 @@ a:focus-visible{
   color:#fff;
   mix-blend-mode:difference;
   pointer-events:none;
+
+  /* nav bar typeface: Inter Tight, with the old Helvetica stack as fallback */
+  font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
 }
 
 .site-header a{pointer-events:auto}
@@ -113,16 +123,16 @@ a:focus-visible{
   font-size:clamp(1.05rem,1.25vw,1.5rem);
   line-height:.95;
   font-weight:500;
-  letter-spacing:-.045em;
+  letter-spacing:-.03em;
 }
 
 .nav{
   display:flex;
-  gap:clamp(.7rem,.9vw,1.1rem);
+  gap:clamp(1rem,1.1vw,1.3rem);
   margin:.2em 8vw 0 auto;
   font-size:clamp(.9rem,1.05vw,1.25rem);
   font-weight:500;
-  letter-spacing:-.035em;
+  letter-spacing:-.02em;
 }
 
 .nav a,.talk{
@@ -130,14 +140,37 @@ a:focus-visible{
   border-bottom:2px solid transparent;
 }
 
-.nav a:hover,.nav a[aria-current]{
-  border-color:#fff;
+/* link states: a small dot appears beside the hovered or current link.
+   It sits in the gap, so neighbouring links never shift. */
+.nav a{position:relative}
+
+.nav a::before{
+  content:"";
+  position:absolute;
+  left:-.55rem;
+  top:calc(50% - 2px);
+  width:5px;
+  height:5px;
+  margin-top:-2.5px;
+  border-radius:50%;
+  background:#fff;
+  opacity:0;
+  transform:scale(.4);
+  transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1);
+}
+
+.nav a:hover::before,
+.nav a:focus-visible::before,
+.nav a[aria-current]::before{
+  opacity:1;
+  transform:scale(1);
 }
 
 .talk{
   margin-top:.2em;
   font-size:clamp(.9rem,1.05vw,1.25rem);
   font-weight:500;
+  letter-spacing:-.02em;
   border-color:#fff;
 }
 
@@ -149,22 +182,33 @@ a:focus-visible{
   overflow:hidden;
   min-height:max(100svh,44rem);
   background:#fff;
+
+  /* lets the slide animation measure the hero's real width (100cqw) */
+  container-type:inline-size;
 }
 
-.art{
+/* The track carries the position and the slide.
+   The image inside (.art) keeps its own reveal, scroll and pointer effects,
+   so the three never fight over the same property. */
+.art-track{
   position:absolute;
   z-index:1;
   top:7.3rem;
-  left:33.7vw;
-  width:24vw;
+  left:var(--art-left);
+  width:var(--art-size);
+  will-change:transform;
+  animation:slide-right 1.2s cubic-bezier(.7,0,.2,1) 2s forwards;
+}
+
+.art{
+  position:relative;
+  width:100%;
   aspect-ratio:1;
   border-radius:6px;
   overflow:hidden;
-  will-change:left,translate;
+  will-change:translate;
   clip-path:inset(100% 0 0 0);
-  animation:
-    unveil 1.1s cubic-bezier(.7,0,.2,1) .05s forwards,
-    drift-left 1.3s cubic-bezier(.2,.8,.2,1) 2.8s forwards;
+  animation:unveil 1.1s cubic-bezier(.7,0,.2,1) .05s forwards;
   transition:translate .6s cubic-bezier(.2,.8,.2,1);
 }
 
@@ -314,91 +358,98 @@ a:focus-visible{
   border-top:1px solid #000;
 }
 
+/* Selected Work behaves like its own screen: when it is reached,
+   the hero is fully out of view. */
+#work{
+  min-height:100svh;
+  padding-bottom:clamp(2rem,4vw,4rem);
+}
+
 /* PROJECTS */
 
 .project-grid{
-  --artH:clamp(190px,13vw,260px);
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:clamp(1rem,1.3vw,1.6rem);
-  align-items:stretch;
+  gap:clamp(.75rem,1.1vw,1.1rem);
+  align-items:start;
+  width:100%;
+  max-width:58rem;
+  margin-inline:auto;
   padding:0 var(--pad);
 }
 
 .project-card{
   grid-column:span 6;
-  overflow:hidden;
-  border:1px solid #d5d5d5;
-  border-radius:20px;
+  min-width:0;
+  padding:7px;
+  border:1px solid #d9d9d9;
+  border-radius:12px;
   background:#fff;
-  transition:border-color .2s ease,box-shadow .2s ease,transform .32s cubic-bezier(.2,.8,.2,1);
+  transition:border-color .2s ease,box-shadow .25s ease,transform .32s cubic-bezier(.2,.8,.2,1);
 }
 
-.project-card:nth-child(3){grid-column:3/span 8}
+/* third card sits centred underneath, at the same width as the other two */
+.project-card:nth-child(3){grid-column:4/span 6}
+
+.project-card:hover,
+.project-card:focus-within,
+.project-card:has(.project-details[open]){
+  border-color:#000;
+}
 
 .project-card:hover,
 .project-card:focus-within{
-  transform:translateY(-4px);
-  border-color:#000;
-  box-shadow:0 14px 32px rgba(0,0,0,.12);
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px -16px rgba(0,0,0,.28);
 }
 
-.project-card:has(.project-details[open]){
-  transform:translateY(-4px) scale(1.008);
-  border-color:#000;
-  box-shadow:0 18px 38px rgba(0,0,0,.16);
-}
-
+/* preview: a framed panel inside the card, with a faint dot grid */
 .project-art{
   position:relative;
-  height:var(--artH);
+  height:clamp(112px,9.5vw,128px);
   overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#f1f1f1;
-  border-bottom:1px solid #d5d5d5;
-  transition:height .36s cubic-bezier(.2,.8,.2,1);
+  border-radius:7px;
+  background-color:#f3f3f3;
+  background-image:radial-gradient(rgba(0,0,0,.1) 1px,transparent 1.2px);
+  background-size:14px 14px;
 }
 
-.project-card:has(.project-details[open]) .project-art{
-  height:calc(var(--artH) - 24px);
-}
-
-.art-journal{background:#f7f7f7}
-.art-student{background:#e9e9e9}
+.art-journal{background-color:#f7f7f7}
+.art-student{background-color:#eee}
 
 .terminal{
-  width:min(82%,460px);
-  padding:16px 18px 18px;
+  width:min(74%,290px);
+  padding:9px 12px 11px;
   border:1px solid #000;
-  border-radius:11px;
+  border-radius:8px;
   background:#fff;
-  box-shadow:5px 5px 0 #000;
-  transform:rotate(-1.5deg);
-  transition:transform .28s ease;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.4);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
 }
 
 .terminal-bar{
   display:flex;
-  gap:5px;
-  padding-bottom:11px;
-  border-bottom:1px solid #d5d5d5;
+  gap:4px;
+  padding-bottom:7px;
+  border-bottom:1px solid #e0e0e0;
 }
 
 .terminal-bar i{
-  width:7px;
-  height:7px;
+  width:6px;
+  height:6px;
   border-radius:50%;
-  background:#bdbdbd;
+  background:#c4c4c4;
 }
 
 .terminal-content{
   display:grid;
   grid-template-columns:1fr auto;
-  gap:5px 12px;
-  padding-top:12px;
-  font:clamp(12px,.85vw,15px)/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;
+  gap:2px 12px;
+  padding-top:7px;
+  font:clamp(10.5px,.75vw,12px)/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
   color:#666;
   letter-spacing:0;
 }
@@ -415,29 +466,27 @@ a:focus-visible{
 }
 
 .journal-page{
-  width:min(72%,360px);
-  min-height:160px;
-  padding:19px 21px;
+  width:min(60%,250px);
+  padding:10px 14px 12px;
   border:1px solid #000;
   border-radius:4px;
   background:#fff;
-  box-shadow:5px 5px 0 #000;
-  transform:rotate(2deg);
-  transition:transform .28s ease;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.4);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
 }
 
 .journal-title{
-  margin:0 0 13px;
+  margin:0 0 6px;
   color:#000;
-  font-size:clamp(13px,.9vw,16px);
+  font-size:clamp(11.5px,.8vw,13px);
   font-weight:600;
   letter-spacing:-.01em;
 }
 
 .journal-rule{
   height:1px;
-  margin:9px 0;
-  background:#d5d5d5;
+  margin:5px 0;
+  background:#e0e0e0;
 }
 
 .journal-label{
@@ -445,7 +494,7 @@ a:focus-visible{
   justify-content:space-between;
   gap:8px;
   color:#777;
-  font-size:clamp(10px,.7vw,13px);
+  font-size:clamp(10px,.68vw,11.5px);
 }
 
 .journal-label b{
@@ -455,52 +504,54 @@ a:focus-visible{
 
 .journal-line{
   width:82%;
-  height:4px;
-  margin-top:11px;
+  height:3px;
+  margin-top:6px;
   border-radius:2px;
-  background:#d5d5d5;
+  background:#dcdcdc;
 }
 
 .journal-line.mid{width:70%}
 .journal-line.short{width:57%}
 
 .planner{
-  width:min(84%,560px);
+  width:min(80%,380px);
   display:grid;
-  grid-template-columns:1fr 1.2fr;
-  gap:13px;
-  transform:rotate(-1deg);
-  transition:transform .28s ease;
+  grid-template-columns:1fr 1.15fr;
+  gap:8px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
 }
 
 .planner-panel{
-  padding:14px 15px;
+  min-width:0;
+  padding:8px 10px;
   border:1px solid #000;
-  border-radius:8px;
+  border-radius:7px;
   background:#fff;
-  box-shadow:4px 4px 0 #000;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.4);
 }
 
 .planner-title{
-  margin:0 0 11px;
+  margin:0 0 5px;
   color:#000;
-  font-size:clamp(11px,.75vw,14px);
+  font-size:clamp(10px,.7vw,12px);
   font-weight:600;
 }
 
 .planner-row{
   display:flex;
   align-items:center;
-  gap:7px;
-  padding:7px 0;
-  border-top:1px solid #e3e3e3;
+  gap:6px;
+  padding:3px 0;
+  border-top:1px solid #e8e8e8;
   color:#555;
-  font-size:clamp(9px,.62vw,12px);
+  font-size:clamp(10px,.66vw,11.5px);
+  white-space:nowrap;
 }
 
 .planner-row i{
-  width:8px;
-  height:8px;
+  flex:none;
+  width:7px;
+  height:7px;
   border-radius:2px;
   background:#000;
 }
@@ -514,10 +565,10 @@ a:focus-visible{
 .project-card:focus-within .journal-page,
 .project-card:hover .planner,
 .project-card:focus-within .planner{
-  transform:rotate(0) translateY(-2px);
+  transform:translateY(-2px);
 }
 
-.project-content{padding:17px 18px 16px}
+.project-content{padding:12px 9px 5px}
 
 .project-meta{
   display:flex;
@@ -525,12 +576,13 @@ a:focus-visible{
   justify-content:space-between;
   gap:12px;
   color:var(--muted);
-  font-size:.8rem;
+  font-size:.72rem;
+  letter-spacing:-.005em;
 }
 
 .project-card h3{
-  margin:8px 0 6px;
-  font-size:clamp(1.25rem,1.6vw,1.9rem);
+  margin:5px 0 3px;
+  font-size:clamp(1.05rem,1.2vw,1.3rem);
   line-height:1.2;
   font-weight:500;
   letter-spacing:-.045em;
@@ -539,18 +591,27 @@ a:focus-visible{
 .project-description{
   margin:0;
   color:#444;
-  font-size:clamp(.9rem,.95vw,1.05rem);
-  line-height:1.5;
+  font-size:clamp(.84rem,.88vw,.92rem);
+  line-height:1.42;
   letter-spacing:-.02em;
 }
 
+/* One grid row under a hairline: the toggle (and its text, once open)
+   spans the full width, while the project link stays pinned to the right. */
 .card-actions{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:14px;
-  margin-top:15px;
-  font-size:.95rem;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:0 14px;
+  margin-top:11px;
+  padding-top:9px;
+  border-top:1px solid #e4e4e4;
+  font-size:.86rem;
+}
+
+.project-details{
+  grid-column:1/-1;
+  grid-row:1;
 }
 
 .project-details summary{
@@ -575,23 +636,25 @@ a:focus-visible{
   outline-offset:4px;
 }
 
-.morph-body{overflow:hidden;padding-top:10px}
+.morph-body{overflow:hidden;padding-top:8px}
 
 .morph-body p{
   max-width:560px;
   margin:0;
   color:var(--muted);
-  font-size:.88rem;
-  line-height:1.65;
+  font-size:.82rem;
+  line-height:1.55;
   letter-spacing:-.01em;
 }
 
 .morph-body p+p{
-  margin-top:.5rem;
+  margin-top:.4rem;
   color:#000;
 }
 
 .project-link{
+  grid-column:2;
+  grid-row:1;
   white-space:nowrap;
   font-weight:500;
 }
@@ -728,6 +791,125 @@ a:focus-visible{
 .social a{border-bottom:2px solid transparent}
 .social a:hover{border-color:#000}
 
+/* CLOSER: the hero, reversed in black */
+
+.closer{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#1b1b1d; /* soft charcoal, not pure black */
+  color:#fff;
+}
+
+.closer-inner{
+  padding:clamp(2rem,4vw,4rem) var(--pad) clamp(1.75rem,3vw,3rem);
+}
+
+.closer-art{
+  width:var(--art-size);
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:6px;
+  background:#262628;
+}
+
+.closer-art img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(1) contrast(1.12) brightness(.9);
+}
+
+.closer-words{
+  position:relative;
+  z-index:2;
+  margin:calc(var(--art-size)*-.58) 0 0;
+  color:#fff;
+  mix-blend-mode:difference;
+  font-size:6.5vw;
+  line-height:1.08;
+  font-weight:500;
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+}
+
+.closer-line{
+  display:block;
+  overflow:hidden;
+  padding-left:var(--cx);
+}
+
+.closer-line>*{display:inline-block}
+
+.cl1{--cx:41vw;--cd:.1s}
+.cl2{--cx:9.5vw;--cd:.22s}
+.cl3{--cx:25.8vw;--cd:.34s}
+
+.closer-repeat{
+  color:inherit;
+  letter-spacing:inherit;
+}
+
+.closer-repeat span{
+  display:inline-block;
+  margin-left:.12em;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.closer-repeat:hover span,
+.closer-repeat:focus-visible span{transform:translateY(-.1em)}
+
+.closer-repeat:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:-4px;
+}
+
+.closer-note{
+  position:absolute;
+  right:var(--pad);
+  bottom:clamp(1.75rem,3vw,3rem);
+  z-index:2;
+  max-width:18ch;
+  margin:0;
+  color:#8b8b8f;
+  font-size:.9rem;
+  line-height:1.3;
+  letter-spacing:-.01em;
+  text-align:right;
+  text-transform:uppercase;
+}
+
+/* reveal: the photo unveils upward and settles, the words rise line by line */
+.js .closer-art{
+  clip-path:inset(100% 0 0 0);
+  transition:clip-path 1.1s cubic-bezier(.7,0,.2,1);
+}
+
+.js .closer.in .closer-art{clip-path:inset(0)}
+
+.js .closer-art img{transform:scale(1.28)}
+
+.js .closer.in .closer-art img{
+  animation:
+    settle 1.8s cubic-bezier(.2,.8,.2,1) both,
+    breathe 16s ease-in-out 1.8s infinite alternate;
+}
+
+.js .closer-line>*{
+  transform:translateY(105%);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--cd);
+}
+
+.js .closer.in .closer-line>*{transform:none}
+
+.js .closer-note{
+  opacity:0;
+  transition:opacity 1s ease .7s;
+}
+
+.js .closer.in .closer-note{opacity:1}
+
 /* FOOTER */
 
 footer{
@@ -735,12 +917,13 @@ footer{
   justify-content:space-between;
   gap:1rem;
   padding:1.25rem var(--pad) 1.5rem;
-  border-top:1px solid #000;
-  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.12);
+  background:#1b1b1d;
+  color:#9a9a9e;
   font-size:.9rem;
 }
 
-footer a:hover{color:#000}
+footer a:hover{color:#fff}
 
 /* MOTION */
 
@@ -749,9 +932,7 @@ footer a:hover{color:#000}
   animation:bob 1.6s ease-in-out infinite;
 }
 
-.terminal{animation:float 5.2s ease-in-out infinite}
-.journal-page{animation:float 6s ease-in-out -2s infinite}
-.planner{animation:float 5.6s ease-in-out -1s infinite}
+
 
 .js .rv{
   opacity:0;
@@ -766,13 +947,25 @@ footer a:hover{color:#000}
   translate:none;
 }
 
-.js .project-card.rv{
+/* Project cards: a gentle fade, a short rise and a blur that resolves.
+   --rd (set in JS) staggers cards that arrive together. */
+.js .project-card.rv-card{
+  opacity:0;
+  translate:0 16px;
+  filter:blur(6px);
   transition:
-    opacity .8s ease var(--rd,0s),
-    translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s),
+    opacity .9s ease var(--rd,0s),
+    translate 1s cubic-bezier(.2,.8,.2,1) var(--rd,0s),
+    filter .9s ease var(--rd,0s),
     border-color .2s ease,
-    box-shadow .2s ease,
+    box-shadow .25s ease,
     transform .32s cubic-bezier(.2,.8,.2,1);
+}
+
+.js .project-card.rv-card.in{
+  opacity:1;
+  translate:none;
+  filter:none;
 }
 
 .js .values li.rv{
@@ -784,10 +977,15 @@ footer a:hover{color:#000}
 }
 
 @keyframes unveil{to{clip-path:inset(0)}}
-@keyframes drift-left{to{left:19vw}}
+
+/* Slide the image to the right edge of the hero (minus the page padding).
+   Distance = hero width - padding - where the image's right edge starts. */
+@keyframes slide-right{
+  to{transform:translateX(calc(100cqw - var(--pad) - var(--art-left) - var(--art-size)))}
+}
+
 @keyframes settle{from{transform:scale(1.28)}}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05)}}
-@keyframes float{50%{translate:0 -7px}}
 @keyframes bob{50%{translate:0 4px}}
 
 /* CONTACT DIALOG */
@@ -897,6 +1095,7 @@ footer a:hover{color:#000}
 
   .nav{margin-right:1rem}
 
+  .project-grid{max-width:46rem}
   .values li{
     grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
     gap:1rem;
@@ -911,9 +1110,14 @@ footer a:hover{color:#000}
 
 @media(max-width:700px){
 
+  :root{
+    --art-left:26vw;
+    --art-size:62vw;
+  }
+
   .nav{
     margin-right:0;
-    gap:.9rem;
+    gap:1rem;
     font-size:.9rem;
   }
 
@@ -921,11 +1125,10 @@ footer a:hover{color:#000}
 
   .hero{min-height:max(100svh,38rem)}
 
-  .art{
+  /* the image is already wide on phones, so there is no empty space to slide into */
+  .art-track{
     top:6.5rem;
-    left:26vw;
-    width:62vw;
-    animation:unveil 1.1s cubic-bezier(.7,0,.2,1) .05s forwards;
+    animation:none;
   }
 
   .hero h1{
@@ -959,18 +1162,29 @@ footer a:hover{color:#000}
     text-align:left;
   }
 
-  .project-grid{grid-template-columns:1fr}
+  .project-grid{
+    grid-template-columns:1fr;
+    max-width:34rem;
+  }
 
   .project-card,
   .project-card:nth-child(3){
     grid-column:1;
   }
 
-  .project-art{height:190px}
-
-  .project-card:has(.project-details[open]) .project-art{
-    height:170px;
+  /* previews size to their content on phones so nothing is clipped */
+  .project-art{
+    height:auto;
+    min-height:128px;
+    padding:14px 0;
   }
+
+  .terminal{width:min(88%,320px)}
+  .journal-page{width:min(78%,280px)}
+  .planner{width:min(92%,380px)}
+
+  .terminal-content span,
+  .terminal-content strong{white-space:nowrap}
 
   .about{
     grid-template-columns:1fr;
@@ -987,6 +1201,12 @@ footer a:hover{color:#000}
   .values p{font-size:1rem}
 
   .contact{padding-top:4rem}
+
+  .closer-words{font-size:15vw}
+  .cl1{--cx:32vw}
+  .cl2{--cx:4vw}
+  .cl3{--cx:16vw}
+  .closer-note{display:none}
 
   .contact h2{
     font-size:clamp(2.5rem,10vw,4rem);
@@ -1008,6 +1228,18 @@ footer a:hover{color:#000}
   .dlg-img{display:none}
 }
 
+/* VERY SMALL PHONES */
+
+@media(max-width:380px){
+
+  .project-link{
+    grid-column:1/-1;
+    grid-row:2;
+    justify-self:start;
+    margin-top:8px;
+  }
+}
+
 /* REDUCED MOTION */
 
 @media(prefers-reduced-motion:reduce){
@@ -1019,18 +1251,44 @@ footer a:hover{color:#000}
     transform:none;
   }
 
+  .art-track{
+    animation:none;
+  }
+
   .art{
     clip-path:none;
     animation:none;
   }
 
   .art img,
-  .bob,
-  .terminal,
-  .journal-page,
-  .planner{
+  .bob{
     animation:none;
   }
+
+  .js .closer-art{
+    clip-path:none;
+    transition:none;
+  }
+
+  .js .closer-art img,
+  .js .closer.in .closer-art img{
+    animation:none;
+    transform:none;
+  }
+
+  .js .closer-line>*{
+    transform:none;
+    transition:none;
+  }
+
+  .js .closer-note{
+    opacity:1;
+    transition:none;
+  }
+
+  .closer-repeat span{transition:none}
+
+  .nav a::before{transition:none}
 
   .js .rv{
     opacity:1;
@@ -1038,10 +1296,20 @@ footer a:hover{color:#000}
     transition:none;
   }
 
+  .js .project-card.rv-card,
+  .js .project-card.rv-card.in{
+    opacity:1;
+    translate:none;
+    filter:none;
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+
   .touch span,
   .mail span,
-  .project-art,
-  .project-link .arrow{
+  .project-link .arrow,
+  .terminal,
+  .journal-page,
+  .planner{
     transition:none;
   }
 
@@ -1052,8 +1320,13 @@ footer a:hover{color:#000}
     transform:none!important;
   }
 
-  .project-card:has(.project-details[open]) .project-art{
-    height:var(--artH)!important;
+  .project-card:hover .terminal,
+  .project-card:focus-within .terminal,
+  .project-card:hover .journal-page,
+  .project-card:focus-within .journal-page,
+  .project-card:hover .planner,
+  .project-card:focus-within .planner{
+    transform:none;
   }
 
   .modal[open],
@@ -1085,14 +1358,16 @@ footer a:hover{color:#000}
 
 <section class="hero">
 
-  <div class="art">
-    <img
-      src="hero-corridor.jpg"
-      width="1000"
-      height="1000"
-      alt="Black and white photograph of a concrete colonnade with sharp bands of light and shadow stretching toward a dark doorway"
-      fetchpriority="high"
-      decoding="async">
+  <div class="art-track">
+    <div class="art">
+      <img
+        src="hero-corridor.jpg"
+        width="1000"
+        height="1000"
+        alt="Black and white photograph of a concrete colonnade with sharp bands of light and shadow stretching toward a dark doorway"
+        fetchpriority="high"
+        decoding="async">
+    </div>
   </div>
 
   <h1>
@@ -1323,6 +1598,31 @@ footer a:hover{color:#000}
 
 </section>
 
+<section class="closer" aria-label="End of page">
+  <div class="closer-inner">
+
+    <div class="closer-art">
+      <img
+        id="closer-img"
+        src="the_one.png"
+        width="1000"
+        height="1000"
+        alt=""
+        loading="lazy"
+        decoding="async">
+    </div>
+
+    <p class="closer-words">
+      <span class="closer-line cl1"><span>Stay.</span></span>
+      <span class="closer-line cl2"><span>Curious.</span></span>
+      <span class="closer-line cl3"><a class="closer-repeat" href="#top" aria-label="Again: back to the top">Again.<span aria-hidden="true">↑</span></a></span>
+    </p>
+
+    <p class="closer-note">Click “Again” to go back to the start.</p>
+
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -1518,7 +1818,6 @@ if(!calm){
     '.about-copy',
     '.about-body',
     '.values li',
-    '.project-card',
     '.contact h2',
     '.contact p',
     '.mail',
@@ -1553,6 +1852,36 @@ if(!calm){
     });
 
   });
+
+
+  /* PROJECT CARD REVEAL */
+
+  const cards=[...document.querySelectorAll('.project-card')];
+
+  cards.forEach(c=>c.classList.add('rv-card'));
+
+  const cardObserver=new IntersectionObserver(es=>{
+
+    /* cards that arrive in the same batch appear one after another,
+       top row first, left to right */
+    es
+      .filter(en=>en.isIntersecting)
+      .sort((a,b)=>
+        Math.round(a.boundingClientRect.top)-Math.round(b.boundingClientRect.top)||
+        a.boundingClientRect.left-b.boundingClientRect.left
+      )
+      .forEach((en,i)=>{
+        en.target.style.setProperty('--rd',(i*.12).toFixed(2)+'s');
+        en.target.classList.add('in');
+        cardObserver.unobserve(en.target);
+      });
+
+  },{
+    threshold:.15,
+    rootMargin:'0px 0px -8% 0px'
+  });
+
+  cards.forEach(c=>cardObserver.observe(c));
 
 
   /* PROJECT NUMBER COUNTERS */
@@ -1591,6 +1920,175 @@ if(!calm){
     el.textContent='0';
     co.observe(el);
   });
+
+}
+
+
+/* HERO → SELECTED WORK PAGE JUMP
+   A manual scroll down from the hero glides straight to #work, so the hero is
+   no longer visible. Scrolling up from the top of #work returns to the hero.
+   Skipped for visitors who prefer reduced motion (normal scrolling is kept). */
+
+(()=>{
+
+  const work=document.getElementById('work');
+  if(!work||calm)return;
+
+  const root=document.documentElement;
+  const workTop=()=>work.getBoundingClientRect().top+scrollY;
+  const inHero=()=>scrollY<workTop()-2;
+  const atWorkTop=()=>Math.abs(scrollY-workTop())<=2;
+  const dialogOpen=()=>dlg&&dlg.open;
+
+  let busy=false;
+  let lockUntil=0;
+
+  const glide=to=>{
+
+    busy=true;
+    root.style.scrollBehavior='auto';
+
+    const from=scrollY;
+    const dist=to-from;
+    const dur=Math.min(1400,Math.max(1100,Math.abs(dist)*1.1)); /* flowing, not slow */
+    const t0=performance.now();
+    const ease=t=>-(Math.cos(Math.PI*t)-1)/2; /* sine in-out: soft start, soft landing */
+
+    const step=now=>{
+
+      const p=Math.min((now-t0)/dur,1);
+      scrollTo(0,from+dist*ease(p));
+
+      if(p<1){
+        requestAnimationFrame(step);
+      }else{
+        root.style.scrollBehavior='';
+        busy=false;
+        lockUntil=performance.now()+500; /* swallow trackpad inertia */
+      }
+
+    };
+
+    requestAnimationFrame(step);
+
+  };
+
+  const goDown=()=>glide(workTop());
+  const goUp=()=>glide(0);
+
+  /* mouse wheel / trackpad */
+  addEventListener('wheel',e=>{
+
+    if(e.ctrlKey||dialogOpen())return;
+
+    if(busy||performance.now()<lockUntil){
+      e.preventDefault();
+      return;
+    }
+
+    if(e.deltaY>4&&inHero()){
+      e.preventDefault();
+      goDown();
+    }else if(e.deltaY<-4&&atWorkTop()){
+      e.preventDefault();
+      goUp();
+    }
+
+  },{passive:false});
+
+  /* touch swipes */
+  let y0=null;
+
+  addEventListener('touchstart',e=>{
+    y0=e.touches.length===1?e.touches[0].clientY:null;
+  },{passive:true});
+
+  addEventListener('touchmove',e=>{
+
+    if(y0===null||dialogOpen())return;
+
+    if(busy){
+      e.preventDefault();
+      return;
+    }
+
+    const dy=y0-e.touches[0].clientY;
+
+    if(dy>28&&inHero()){
+      y0=null;
+      e.preventDefault();
+      goDown();
+    }else if(dy<-28&&atWorkTop()){
+      y0=null;
+      e.preventDefault();
+      goUp();
+    }
+
+  },{passive:false});
+
+  /* keyboard */
+  addEventListener('keydown',e=>{
+
+    if(busy||dialogOpen()||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+
+    const t=e.target.tagName;
+    const typing=t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||e.target.isContentEditable;
+    if(typing)return;
+
+    const down=e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&t!=='BUTTON'&&t!=='SUMMARY'&&t!=='A');
+    const up=e.key==='ArrowUp'||e.key==='PageUp';
+
+    if(down&&inHero()){
+      e.preventDefault();
+      goDown();
+    }else if(up&&atWorkTop()){
+      e.preventDefault();
+      goUp();
+    }
+
+  });
+
+})();
+
+
+/* CLOSER IMAGE: takes turns between the images on each visit
+   (falls back to a random pick if the browser blocks storage) */
+
+(()=>{
+
+  const img=document.getElementById('closer-img');
+  if(!img)return;
+
+  const pics=['the_one.png','complex_building.jpg'];
+  let i=Math.floor(Math.random()*pics.length);
+
+  try{
+    const last=parseInt(localStorage.getItem('closerPic'),10);
+    if(!isNaN(last))i=(last+1)%pics.length;
+    localStorage.setItem('closerPic',String(i));
+  }catch(e){}
+
+  img.src=pics[i];
+
+})();
+
+
+/* CLOSER REVEAL */
+
+const closer=document.querySelector('.closer');
+
+if(closer&&!calm){
+
+  const closerObserver=new IntersectionObserver((es,o)=>{
+
+    if(es.some(en=>en.isIntersecting)){
+      closer.classList.add('in');
+      o.disconnect();
+    }
+
+  },{threshold:.3});
+
+  closerObserver.observe(closer);
 
 }
 
