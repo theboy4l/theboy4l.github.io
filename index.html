@@ -799,14 +799,44 @@ a:focus-visible{
   overflow:hidden;
   background:#1b1b1d; /* soft charcoal, not pure black */
   color:#fff;
+
+  /* fills the whole screen (minus the footer strip below it) */
+  min-height:calc(100vh - 4.2rem);
+  min-height:calc(100svh - 4.2rem);
+  display:flex;
+  flex-direction:column;
+
+  /* lets the slide measure the panel's real width (100cqw), like the hero */
+  container-type:inline-size;
 }
 
 .closer-inner{
-  padding:clamp(2rem,4vw,4rem) var(--pad) clamp(1.75rem,3vw,3rem);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(5rem,8vw,7rem) var(--pad) clamp(2rem,3vw,3rem);
+}
+
+/* the stage is as tall as the photo; the words sit on the left and the
+   photo slides to the right edge, so the two never overlap */
+.closer-stage{
+  position:relative;
+  min-height:var(--art-size);
+}
+
+/* default (no JS / reduced motion): the photo already rests at the right edge */
+.closer-track{
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  width:var(--art-size);
+  transform:translateX(calc(100cqw - 2*var(--pad) - var(--art-size)));
 }
 
 .closer-art{
-  width:var(--art-size);
+  width:100%;
   aspect-ratio:1;
   overflow:hidden;
   border-radius:6px;
@@ -824,7 +854,7 @@ a:focus-visible{
 .closer-words{
   position:relative;
   z-index:2;
-  margin:calc(var(--art-size)*-.58) 0 0;
+  margin:.9rem 0 0;
   color:#fff;
   mix-blend-mode:difference;
   font-size:6.5vw;
@@ -842,9 +872,9 @@ a:focus-visible{
 
 .closer-line>*{display:inline-block}
 
-.cl1{--cx:41vw;--cd:.1s}
-.cl2{--cx:9.5vw;--cd:.22s}
-.cl3{--cx:25.8vw;--cd:.34s}
+.cl1{--cx:24vw;--cd:.1s}
+.cl2{--cx:0vw;--cd:.22s}
+.cl3{--cx:12vw;--cd:.34s}
 
 .closer-repeat{
   color:inherit;
@@ -866,17 +896,14 @@ a:focus-visible{
 }
 
 .closer-note{
-  position:absolute;
-  right:var(--pad);
-  bottom:clamp(1.75rem,3vw,3rem);
+  position:relative;
   z-index:2;
-  max-width:18ch;
-  margin:0;
+  margin:clamp(1rem,1.6vw,1.6rem) 0 0;
+  padding-left:12vw;
   color:#8b8b8f;
   font-size:.9rem;
   line-height:1.3;
   letter-spacing:-.01em;
-  text-align:right;
   text-transform:uppercase;
 }
 
@@ -887,6 +914,12 @@ a:focus-visible{
 }
 
 .js .closer.in .closer-art{clip-path:inset(0)}
+
+.js .closer-track{
+  transition:transform 1.2s cubic-bezier(.7,0,.2,1) 1.9s;
+}
+
+.js .closer:not(.in) .closer-track{transform:translateX(calc(var(--art-left) - var(--pad)))}
 
 .js .closer-art img{transform:scale(1.28)}
 
@@ -1202,10 +1235,22 @@ footer a:hover{color:#fff}
 
   .contact{padding-top:4rem}
 
-  .closer-words{font-size:15vw}
-  .cl1{--cx:32vw}
-  .cl2{--cx:4vw}
-  .cl3{--cx:16vw}
+  .closer-stage{min-height:0}
+
+  .closer-track{
+    position:static;
+    transform:none!important;
+    transition:none!important;
+  }
+
+  .closer-words{
+    margin-top:1.25rem;
+    font-size:15vw;
+  }
+
+  .cl1{--cx:22vw}
+  .cl2{--cx:0vw}
+  .cl3{--cx:8vw}
   .closer-note{display:none}
 
   .contact h2{
@@ -1267,6 +1312,12 @@ footer a:hover{color:#fff}
 
   .js .closer-art{
     clip-path:none;
+    transition:none;
+  }
+
+  .js .closer-track,
+  .js .closer:not(.in) .closer-track{
+    transform:translateX(calc(100cqw - 2*var(--pad) - var(--art-size)));
     transition:none;
   }
 
@@ -1600,26 +1651,30 @@ footer a:hover{color:#fff}
 
 <section class="closer" aria-label="End of page">
   <div class="closer-inner">
+    <div class="closer-stage">
 
-    <div class="closer-art">
-      <img
-        id="closer-img"
-        src="the_one.png"
-        width="1000"
-        height="1000"
-        alt=""
-        loading="lazy"
-        decoding="async">
+      <div class="closer-track">
+        <div class="closer-art">
+          <img
+            id="closer-img"
+            src="the_one.png"
+            width="1000"
+            height="1000"
+            alt=""
+            loading="lazy"
+            decoding="async">
+        </div>
+      </div>
+
+      <p class="closer-words">
+        <span class="closer-line cl1"><span>Stay.</span></span>
+        <span class="closer-line cl2"><span>Curious.</span></span>
+        <span class="closer-line cl3"><a class="closer-repeat" href="#top" aria-label="Again: back to the top">Again.<span aria-hidden="true">↑</span></a></span>
+      </p>
+
+      <p class="closer-note">Click “Again” to go back to the start.</p>
+
     </div>
-
-    <p class="closer-words">
-      <span class="closer-line cl1"><span>Stay.</span></span>
-      <span class="closer-line cl2"><span>Curious.</span></span>
-      <span class="closer-line cl3"><a class="closer-repeat" href="#top" aria-label="Again: back to the top">Again.<span aria-hidden="true">↑</span></a></span>
-    </p>
-
-    <p class="closer-note">Click “Again” to go back to the start.</p>
-
   </div>
 </section>
 
@@ -2070,6 +2125,26 @@ if(!calm){
 
   img.src=pics[i];
 
+  /* clicking "Again" swaps to the other picture once the page has scrolled away */
+  const again=document.querySelector('.closer-repeat');
+
+  if(again){
+    again.addEventListener('click',()=>{
+
+      setTimeout(()=>{
+
+        i=(i+1)%pics.length;
+        img.src=pics[i];
+
+        try{localStorage.setItem('closerPic',String(i))}catch(e){}
+
+        document.dispatchEvent(new CustomEvent('closer:again'));
+
+      },900);
+
+    });
+  }
+
 })();
 
 
@@ -2089,6 +2164,12 @@ if(closer&&!calm){
   },{threshold:.3});
 
   closerObserver.observe(closer);
+
+  /* replay the reveal for the new picture */
+  document.addEventListener('closer:again',()=>{
+    closer.classList.remove('in');
+    closerObserver.observe(closer);
+  });
 
 }
 
