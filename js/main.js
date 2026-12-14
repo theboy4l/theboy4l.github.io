@@ -250,7 +250,7 @@ if(!calm){
   const closerEl=document.querySelector('.closer');
   if(!img)return;
 
-  const pics=['assets/images/work-geometry.jpg','assets/images/work-concrete.jpg'];
+  const pics=['assets/images/dark-architecture.jpg','assets/images/shadow-facade.jpg'];
   const KEY='closerPic';
 
   /* preload everything so a swap never shows an empty frame */
@@ -507,7 +507,7 @@ const dlg=document.getElementById('contact-dialog');
 /* DIALOG IMAGE: a different random picture each time it opens */
 
 const dlgPic=document.getElementById('dlg-pic');
-const dlgPics=['assets/images/hero-architecture.jpg','assets/images/work-geometry.jpg','assets/images/work-concrete.jpg'];
+const dlgPics=['assets/images/hero-architecture.jpg','assets/images/dark-architecture.jpg','assets/images/shadow-facade.jpg'];
 let dlgCurrent=0; /* the HTML starts on assets/images/hero-architecture.jpg */
 
 dlgPics.forEach(p=>{const im=new Image();im.src=p;});
