@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff">
+<meta name="theme-color" content="#faf9f6">
 
 <title>Munyaradzi Mereki | HIT Computer Science &amp; Python</title>
 <meta name="description" content="Munyaradzi Mereki is a first-year Computer Science student at Harare Institute of Technology (HIT) and a Python developer. See his projects and CS50 coursework.">
@@ -54,13 +54,17 @@
   /* hero image: starting position and size */
   --art-left:33.7vw;
   --art-size:24vw;
+
+  /* one warm palette for the whole page; sections fade between these */
+  --cream:#faf9f6;
+  --stone:#ebeae6;
 }
 
 *{box-sizing:border-box}
 
 html{
   scroll-behavior:smooth;
-  background:#fff;
+  background:var(--cream);
   scrollbar-gutter:stable;
 }
 
@@ -68,7 +72,7 @@ html:has(dialog[open]){overflow:hidden}
 
 body{
   margin:0;
-  background:#fff;
+  background:var(--cream);
   color:#000;
   font:400 1rem/1.5 "Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
   letter-spacing:-.02em;
@@ -96,7 +100,7 @@ a:focus-visible{
 .page{
   position:relative;
   isolation:isolate;
-  background:#fff;
+  background:var(--cream);
   overflow-x:clip;
 }
 
@@ -181,7 +185,8 @@ a:focus-visible{
   isolation:isolate;
   overflow:hidden;
   min-height:max(100svh,44rem);
-  background:#fff;
+  /* cream at the top, easing into the next section's colour at the bottom */
+  background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 60%,var(--stone) 100%);
 
   /* lets the slide animation measure the hero's real width (100cqw) */
   container-type:inline-size;
@@ -365,7 +370,8 @@ a:focus-visible{
   overflow:hidden;
   min-height:100svh;
   padding:clamp(5.5rem,8vw,8rem) var(--pad) clamp(3rem,5vw,5rem);
-  background:#e8e8e8;
+  /* starts exactly where the hero ends, eases back to cream for About */
+  background:linear-gradient(180deg,var(--stone) 0%,var(--stone) 78%,var(--cream) 100%);
   color:#161616;
 }
 
@@ -735,7 +741,7 @@ a:focus-visible{
 
 .about{
   padding:clamp(5rem,8vw,8rem) var(--pad) clamp(3.5rem,6vw,6rem);
-  background:#faf9f6;
+  background:var(--cream);
 }
 
 .about-grid{
