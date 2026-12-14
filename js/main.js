@@ -6,9 +6,15 @@ const secs=links.map(a=>document.querySelector(a.hash));
 const mark=()=>{
   const m=innerHeight*.5;
   let cur=null;
+  let nearest=Infinity;
 
   secs.forEach(s=>{
-    if(s&&s.getBoundingClientRect().top<=m)cur=s;
+    if(!s)return;
+    const top=s.getBoundingClientRect().top;
+    if(top<=m&&Math.abs(top)<nearest){
+      cur=s;
+      nearest=Math.abs(top);
+    }
   });
 
   links.forEach(a=>{
