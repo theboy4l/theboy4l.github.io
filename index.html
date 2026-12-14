@@ -355,7 +355,7 @@ a:focus-visible{
   list-style:none;
   margin:0;
   padding:0;
-  border-top:1px solid #000;
+  border-top:1px solid #d4d4d4;
 }
 
 /* SELECTED WORK: tilted card carousel + project list */
@@ -736,47 +736,147 @@ a:focus-visible{
 /* ABOUT */
 
 .about{
+  padding:clamp(5rem,8vw,8rem) var(--pad) clamp(3.5rem,6vw,6rem);
+  background:#faf9f6;
+}
+
+.about-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);
-  gap:2rem;
-  padding:clamp(3.5rem,6vw,6rem) var(--pad) 0;
+  grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:clamp(2rem,7vw,7rem);
+  align-items:start;
 }
 
-.about h2{
-  margin:0;
-  font-size:clamp(1rem,1.25vw,1.4rem);
-  font-weight:500;
-}
+/* left: label, short statement, photo */
 
-.about-copy{
-  margin:0;
-  font-size:clamp(1.45rem,3vw,3.2rem);
-  line-height:1.08;
-  letter-spacing:-.05em;
-}
-
-.about-body{
-  max-width:46ch;
-  margin:2rem 0 0;
+.about-label,
+.about-sub{
+  margin:0 0 1.2rem;
   color:#333;
-  font-size:clamp(1rem,1.2vw,1.3rem);
-  line-height:1.35;
-  letter-spacing:-.03em;
+  font-size:.8rem;
+  font-weight:500;
+  letter-spacing:.04em;
+  text-transform:uppercase;
 }
 
-.about-body+.about-body{margin-top:1rem}
+.about-title{
+  margin:0;
+  font-size:clamp(2.6rem,5.6vw,6rem);
+  line-height:.92;
+  font-weight:800;
+  letter-spacing:-.06em;
+}
+
+.about-photo{
+  width:100%;
+  max-width:min(32rem,100%);
+  margin:clamp(2rem,4vw,4rem) 0 0;
+}
+
+.about-photo img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  max-height:min(60svh,26rem);
+  object-fit:cover;
+  background:#d9d9d6;
+  filter:grayscale(1);
+}
+
+.about-photo figcaption{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  margin-top:.8rem;
+  font-size:.78rem;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+/* right: large intro, then two short paragraphs */
+
+.about-text{
+  max-width:34rem;
+  padding-top:2.4rem;
+}
+
+.about-lead{
+  margin:0 0 clamp(1.25rem,2.2vw,2.25rem);
+  font-size:clamp(1.5rem,2.6vw,2.9rem);
+  line-height:1.1;
+  font-weight:500;
+  letter-spacing:-.045em;
+}
+
+.about-block{
+  padding-top:1.2rem;
+  border-top:1px solid #dcdad4;
+}
+
+.about-block+.about-block{margin-top:2rem}
+
+.about-sub{margin-bottom:.7rem}
+
+.about-block p{
+  max-width:42ch;
+  margin:0;
+  color:#222;
+  font-size:clamp(.95rem,1.1vw,1.15rem);
+  line-height:1.45;
+  letter-spacing:-.015em;
+}
 
 /* VALUES */
 
+.sec-head .values-intro{
+  max-width:42ch;
+  margin:1rem 0 0;
+  color:var(--muted);
+  font-size:clamp(1rem,1.15vw,1.25rem);
+  line-height:1.4;
+  letter-spacing:-.02em;
+  text-align:left;
+}
+
+.sec-head .values-count{
+  color:var(--muted);
+  font-size:.8rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
 .values li{
+  position:relative;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-columns:minmax(2.5rem,.3fr) minmax(0,1fr) minmax(0,1fr);
   gap:1rem 2rem;
-  align-items:center;
+  align-items:baseline;
   min-width:0;
-  padding:1.25rem var(--pad);
-  border-bottom:1px solid #000;
-  transition:background .25s ease,color .25s ease;
+  padding:1.5rem var(--pad);
+  border-bottom:1px solid #d4d4d4;
+}
+
+/* a thin line draws across the row on hover */
+.values li::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:1px;
+  background:#000;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.v-num{
+  color:#9a9a9e;
+  font-size:.85rem;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
+  transition:color .35s ease;
 }
 
 .values h3{
@@ -786,21 +886,33 @@ a:focus-visible{
   line-height:1.1;
   font-weight:500;
   letter-spacing:-.05em;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
 }
 
 .values p{
   min-width:0;
   max-width:42ch;
   margin:0;
+  color:#333;
   font-size:clamp(.95rem,1.05vw,1.15rem);
   line-height:1.4;
   letter-spacing:-.025em;
   overflow-wrap:break-word;
+  opacity:.72;
+  transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1);
 }
 
-.values li:hover{
-  background:#000;
-  color:#fff;
+@media(hover:hover){
+
+  .values li:hover::after{transform:scaleX(1)}
+  .values li:hover .v-num{color:#000}
+  .values li:hover h3{transform:translateX(.6rem)}
+
+  .values li:hover p{
+    opacity:1;
+    transform:translateX(.25rem);
+  }
+
 }
 
 /* CONTACT */
@@ -1070,13 +1182,6 @@ footer a:hover{color:#fff}
   translate:none;
 }
 
-.js .values li.rv{
-  transition:
-    opacity .8s ease var(--rd,0s),
-    translate .9s cubic-bezier(.2,.8,.2,1) var(--rd,0s),
-    background .25s ease,
-    color .25s ease;
-}
 
 @keyframes unveil{to{clip-path:inset(0)}}
 
@@ -1202,7 +1307,7 @@ footer a:hover{color:#fff}
   .nav{margin-right:1rem}
 
   .values li{
-    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    grid-template-columns:3rem minmax(0,.85fr) minmax(0,1.15fr);
     gap:1rem;
   }
 
@@ -1277,16 +1382,22 @@ footer a:hover{color:#fff}
   .pcard[data-pos="next"]{--tx:105%}
   .pcard[data-pos="prev"]{--tx:-105%}
 
-  .about{
+  .about-grid{
     grid-template-columns:1fr;
-    gap:1rem;
+    gap:2rem;
   }
 
+  .about-text{padding-top:0}
+
+  .about-title{font-size:clamp(2.6rem,13vw,4rem)}
+
   .values li{
-    grid-template-columns:1fr;
-    gap:.65rem;
+    grid-template-columns:2.5rem 1fr;
+    gap:.5rem 0;
     padding:1.2rem var(--pad);
   }
+
+  .values p{grid-column:2}
 
   .values h3{font-size:1.65rem}
   .values p{font-size:1rem}
@@ -1405,6 +1516,16 @@ footer a:hover{color:#fff}
   .work-list button{
     transition:none;
   }
+
+  .v-num,
+  .values h3,
+  .values p,
+  .values li::after{
+    transition:none;
+  }
+
+  .values li:hover h3,
+  .values li:hover p{transform:none}
 
   .modal[open],
   .modal[open]::backdrop{
@@ -1577,14 +1698,37 @@ footer a:hover{color:#fff}
 
 <section class="about" id="about" aria-labelledby="about-heading">
 
-  <h2 id="about-heading">About</h2>
+  <div class="about-grid">
 
-  <div>
-    <p class="about-copy">I’m Munyaradzi, a Computer Science student at Harare Institute of Technology and a CS50P graduate.</p>
+    <div class="about-side">
+      <p class="about-label">About</p>
+      <h2 class="about-title" id="about-heading">Curious about how things work.</h2>
 
-    <p class="about-body">I’m interested in understanding how software works, why things are built the way they are, and how technology can solve practical problems.</p>
+      <figure class="about-photo">
+        <img src="https://images.unsplash.com/photo-1763850407750-4671769329c1?fm=jpg&amp;q=70&amp;w=1200&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" width="1200" height="900" alt="Modern concrete architecture with geometric shapes and angular forms" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='complex_building.jpg'">
+        <figcaption>
+          <span>(Stay curious)</span>
+          <span>(Learn. Build. Repeat.)</span>
+        </figcaption>
+      </figure>
+    </div>
 
-    <p class="about-body">My approach is simple: stay curious, experiment, make mistakes, understand them and keep refining. Right now I’m building my foundations in Python, HTML, CSS, JavaScript and Django.</p>
+    <div class="about-text">
+
+      <p class="about-lead">I’m Munyaradzi, a Computer Science student at Harare Institute of Technology. I’ve completed Harvard’s CS50P course.</p>
+
+      <div class="about-block">
+        <h3 class="about-sub">Interests</h3>
+        <p>I’m interested in understanding how software works, why things are built the way they are, and how technology can solve practical problems.</p>
+      </div>
+
+      <div class="about-block">
+        <h3 class="about-sub">Learning now</h3>
+        <p>Right now I’m building my foundations in Python, HTML, CSS, JavaScript and Django. My approach is simple: stay curious, experiment, make mistakes, understand them and keep refining.</p>
+      </div>
+
+    </div>
+
   </div>
 
 </section>
@@ -1592,32 +1736,40 @@ footer a:hover{color:#fff}
 <section class="sec" id="values" aria-labelledby="values-heading">
 
   <div class="sec-head">
-    <h2 id="values-heading">What I value</h2>
+    <div>
+      <h2 id="values-heading">What I value</h2>
+      <p class="values-intro">The principles that shape how I learn, approach problems and build things.</p>
+    </div>
+    <p class="values-count">Principles / 04</p>
   </div>
 
-  <ul class="values">
+  <ol class="values">
 
     <li>
+      <span class="v-num">01</span>
       <h3>Curiosity</h3>
-      <p>Asking questions, exploring unfamiliar ideas and understanding how things work.</p>
+      <p>I ask questions, explore unfamiliar ideas and try to understand how things work.</p>
     </li>
 
     <li>
+      <span class="v-num">02</span>
       <h3>Honesty</h3>
-      <p>Being honest about what I know, what I don’t know and what I still need to learn.</p>
+      <p>I recognise what I know, what I don’t and what I still need to learn.</p>
     </li>
 
     <li>
+      <span class="v-num">03</span>
       <h3>Craft</h3>
-      <p>Taking time to understand details and improve the quality of what I create.</p>
+      <p>I care about the details and take time to improve the quality of what I build.</p>
     </li>
 
     <li>
+      <span class="v-num">04</span>
       <h3>Patience</h3>
-      <p>Understanding that meaningful progress takes consistency, time and experimentation.</p>
+      <p>I believe meaningful progress comes through consistency, experimentation and refinement.</p>
     </li>
 
-  </ul>
+  </ol>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-heading">
@@ -1790,8 +1942,10 @@ if(!calm){
   const groups=[
     '.sec-head',
     '.work-title',
-    '.about-copy',
-    '.about-body',
+    '.about-label',
+    '.about-title',
+    '.about-photo',
+    '.about-text',
     '.values li',
     '.contact h2',
     '.contact p',
