@@ -1,24 +1,24 @@
 /* NAVIGATION */
 
 const links=[...document.querySelectorAll('.nav a[href^="#"]')];
-const secs=links.map(a=>document.querySelector(a.hash));
+const anchors=links.map(a=>document.querySelector(a.hash));
 
 const mark=()=>{
   const m=innerHeight*.5;
-  let cur=null;
+  let currentIndex=0;
   let nearest=Infinity;
 
-  secs.forEach(s=>{
+  anchors.forEach((s,i)=>{
     if(!s)return;
     const top=s.getBoundingClientRect().top;
     if(top<=m&&Math.abs(top)<nearest){
-      cur=s;
+      currentIndex=i;
       nearest=Math.abs(top);
     }
   });
 
-  links.forEach(a=>{
-    if(cur&&a.hash==='#'+cur.id){
+  links.forEach((a,i)=>{
+    if(i===currentIndex){
       a.setAttribute('aria-current','location');
     }else{
       a.removeAttribute('aria-current');
@@ -26,8 +26,16 @@ const mark=()=>{
   });
 };
 
+links.forEach(a=>a.addEventListener('click',()=>{
+  links.forEach(link=>{
+    if(link===a)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}));
+
 addEventListener('scroll',mark,{passive:true});
 addEventListener('resize',mark);
+addEventListener('hashchange',mark);
 mark();
 
 
@@ -242,7 +250,7 @@ if(!calm){
   },{passive:true});
 
   /* left / right arrows while focus is inside the section */
-  document.getElementById('work').addEventListener('keydown',e=>{
+  document.getElementById('work-panel').addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();set(active+1);}
     if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();set(active-1);}
   });
@@ -440,7 +448,7 @@ if(closer&&!calm){
 
   document.documentElement.classList.add('stack');
 
-  const all=[...slides,...flowPanels,closerEl];
+  const all=[...document.querySelectorAll('.stack-panel,.flow-panel,.closer')];
   const clamp=v=>Math.min(1,Math.max(0,v));
 
   /* Match the stable CSS small-viewport unit used by the panels. Reading
@@ -469,8 +477,10 @@ if(closer&&!calm){
     ticking=false;
 
     const vh=viewportHeight();
-    slides.forEach((el,i)=>{
-      const t=all[i+1].getBoundingClientRect().top;
+    slides.forEach(el=>{
+      const next=all[all.indexOf(el)+1];
+      if(!next)return;
+      const t=next.getBoundingClientRect().top;
       el.style.setProperty('--cover',clamp(1-t/vh).toFixed(3));
     });
 

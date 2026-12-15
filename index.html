@@ -72,8 +72,8 @@
     <div class="art">
       <img
         src="assets/images/hero-architecture.jpg"
-        width="1000"
-        height="1000"
+        width="1600"
+        height="2401"
         alt="Black and white photograph of a modern concrete facade with repeating geometric balconies"
         fetchpriority="high"
         decoding="async">
@@ -98,7 +98,8 @@
 
 </section>
 
-<section class="work slide stack-panel lift" id="work" aria-labelledby="work-heading">
+<div class="nav-anchor" id="work" aria-hidden="true"></div>
+<section class="work slide stack-panel lift" id="work-panel" aria-labelledby="work-heading">
 
   <h2 class="work-title" id="work-heading">Selected work</h2>
 
@@ -203,7 +204,8 @@
   </div>
 </section>
 
-<section class="about slide flow-panel" id="about" aria-labelledby="about-heading">
+<div class="nav-anchor" id="about" aria-hidden="true"></div>
+<section class="about slide stack-panel lift" id="about-panel" aria-labelledby="about-heading">
 
   <div class="about-grid">
 
@@ -212,26 +214,29 @@
       <h2 class="about-title" id="about-heading">Curious about how things work.</h2>
 
       <figure class="about-photo">
-        <img src="assets/images/shadow-facade.jpg" width="1200" height="900" alt="Monochrome geometric facade of a modern concrete building" loading="lazy" decoding="async">
+        <img src="assets/images/shadow-facade.jpg" width="1600" height="2400" alt="Monochrome geometric facade of a modern concrete building" loading="lazy" decoding="async">
         <figcaption>
-          <span>(Stay curious)</span>
-          <span>(Learn. Build. Repeat.)</span>
+          <span>Stay curious</span>
+          <span>Learn · build · repeat</span>
         </figcaption>
       </figure>
     </div>
 
     <div class="about-text">
 
-      <p class="about-lead">I’m Munyaradzi, a Computer Science student at Harare Institute of Technology. I’ve completed Harvard’s CS50P course.</p>
-
-      <div class="about-block">
-        <h3 class="about-sub">Interests</h3>
-        <p>I’m interested in understanding how software works, why things are built the way they are, and how technology can solve practical problems.</p>
+      <div class="about-card about-intro">
+        <h3 class="about-sub">About</h3>
+        <p class="about-lead">I’m Munyaradzi, a Computer Science student at Harare Institute of Technology. I’m drawn to how clear ideas become useful software; completing Harvard’s CS50P helped me turn that curiosity into code.</p>
       </div>
 
-      <div class="about-block">
+      <div class="about-card about-block">
+        <h3 class="about-sub">Interests</h3>
+        <p>I’m curious about how software works, why it’s shaped the way it is, and how thoughtful technology can solve practical problems.</p>
+      </div>
+
+      <div class="about-card about-block">
         <h3 class="about-sub">Learning now</h3>
-        <p>Right now I’m building my foundations in Python, HTML, CSS, JavaScript and Django. My approach is simple: stay curious, experiment, make mistakes, understand them and keep refining.</p>
+        <p>I’m building my foundations in Python, HTML, CSS, JavaScript and Django. I learn by experimenting, understanding what breaks, and refining each solution.</p>
       </div>
 
     </div>
@@ -240,7 +245,7 @@
 
 </section>
 
-<section class="sec slide flow-panel" id="values" aria-labelledby="values-heading">
+<section class="sec slide stack-panel lift" id="values" aria-labelledby="values-heading">
 
   <div class="sec-head">
     <p class="values-count">Principles / 04</p>
@@ -305,8 +310,6 @@
           <!-- src is set by the script below, so only one image is ever requested -->
           <img
             id="closer-img"
-            width="1000"
-            height="1000"
             alt=""
             loading="lazy"
             decoding="async">
@@ -343,7 +346,7 @@
     <h2 id="dlg-title">Let’s build something together.</h2>
 
     <div class="dlg-img">
-      <img id="dlg-pic" class="zoom" src="assets/images/hero-architecture.jpg" width="1000" height="1000" alt="" decoding="async">
+      <img id="dlg-pic" class="zoom" src="assets/images/hero-architecture.jpg" width="1600" height="2401" alt="" decoding="async">
     </div>
 
     <div class="dlg-text">
