@@ -186,6 +186,14 @@ if(!calm){
 
     active=(i+n)%n;
 
+    if(!calm){
+      const preview=cards[active].querySelector('.pcard-art');
+      preview.classList.remove('is-animating');
+      void preview.offsetWidth;
+      preview.classList.add('is-animating');
+      setTimeout(()=>preview.classList.remove('is-animating'),900);
+    }
+
     cards.forEach((c,k)=>{
       const off=((k-active+n+1)%n)-1;   /* -1 = previous, 0 = active, 1 = next */
       c.dataset.pos=off===0?'active':(off<0?'prev':'next');
